@@ -1,0 +1,510 @@
+<!doctype html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Panel Admin Redaksi — Lexpoll News</title>
+  <link rel="icon" type="image/png" href="/assets/logo-lexpoll-news.png" />
+  <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2.49.1/dist/umd/supabase.min.js"></script>
+  <script src="/assets/supabase-config.js?v=1"></script>
+  <style>
+    :root {
+      --red: #c8101e;
+      --red-dark: #a80d18;
+      --ink: #17191d;
+      --muted: #707782;
+      --line: #e8e9ec;
+      --paper: #f5f6f8;
+      --card: #ffffff;
+    }
+    * { box-sizing: border-box; }
+    body {
+      margin: 0;
+      font-family: Arial, Helvetica, sans-serif;
+      background: var(--paper);
+      color: var(--ink);
+      line-height: 1.5;
+    }
+    header {
+      background: var(--ink);
+      color: #fff;
+      border-bottom: 3px solid var(--red);
+      padding: 12px 24px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 16px;
+    }
+    .brand {
+      display: flex;
+      align-items: center;
+      gap: 14px;
+      text-decoration: none;
+      color: #fff;
+    }
+    .brand img { height: 42px; width: auto; display: block; }
+    .brand span {
+      font-size: 12px;
+      background: var(--red);
+      color: #fff;
+      padding: 3px 8px;
+      border-radius: 3px;
+      font-weight: 700;
+      text-transform: uppercase;
+      letter-spacing: 0.4px;
+    }
+    .header-actions { display: flex; gap: 10px; align-items: center; }
+    .btn {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 6px;
+      padding: 9px 16px;
+      border-radius: 5px;
+      border: 1px solid var(--red);
+      background: var(--red);
+      color: #fff;
+      font-weight: 700;
+      font-size: 13px;
+      cursor: pointer;
+      text-decoration: none;
+      transition: 0.15s;
+    }
+    .btn:hover { background: var(--red-dark); border-color: var(--red-dark); }
+    .btn:disabled { opacity: 0.65; cursor: not-allowed; }
+    .btn-outline {
+      background: transparent;
+      color: #fff;
+      border-color: rgba(255,255,255,0.3);
+    }
+    .btn-outline:hover { background: rgba(255,255,255,0.1); border-color: #fff; }
+    .btn-danger {
+      background: #b91c1c;
+      border-color: #b91c1c;
+      color: #fff;
+    }
+    .btn-danger:hover { background: #991b1b; border-color: #991b1b; }
+    main { max-width: 1180px; margin: 28px auto; padding: 0 18px; }
+    .card {
+      background: var(--card);
+      border: 1px solid var(--line);
+      border-radius: 7px;
+      padding: 24px;
+      margin-bottom: 22px;
+      box-shadow: 0 4px 14px rgba(23, 25, 29, 0.04);
+    }
+    h1, h2, h3 { color: var(--ink); margin-top: 0; }
+    h2 {
+      font-size: 18px;
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      padding-bottom: 12px;
+      border-bottom: 1px solid var(--line);
+      margin-bottom: 18px;
+    }
+    h2:before {
+      content: "";
+      width: 5px;
+      height: 20px;
+      background: var(--red);
+      border-radius: 2px;
+    }
+    .grid-2 {
+      display: grid;
+      grid-template-columns: 1.1fr 0.9fr;
+      gap: 22px;
+    }
+    @media (max-width: 860px) {
+      .grid-2 { grid-template-columns: 1fr; }
+    }
+    label {
+      display: block;
+      font-size: 13px;
+      font-weight: 700;
+      color: var(--ink);
+      margin-bottom: 6px;
+    }
+    input[type="text"], input[type="password"], input[type="date"], select, textarea {
+      width: 100%;
+      padding: 10px 12px;
+      border: 1px solid var(--line);
+      border-radius: 5px;
+      font-size: 14px;
+      color: var(--ink);
+      background: #fff;
+      margin-bottom: 14px;
+      font-family: inherit;
+    }
+    input:focus, select:focus, textarea:focus {
+      outline: none;
+      border-color: var(--red);
+    }
+    textarea { min-height: 180px; resize: vertical; }
+    .hint { font-size: 12px; color: var(--muted); margin-top: -8px; margin-bottom: 14px; }
+    .preview-wrap { margin-bottom: 14px; }
+    .preview-wrap img { max-width: 100%; max-height: 200px; border: 1px solid var(--line); border-radius: 5px; display: block; }
+    .alert {
+      padding: 12px 14px;
+      border-radius: 5px;
+      font-size: 13px;
+      margin-bottom: 16px;
+      border: 1px solid var(--line);
+      background: #fffbeb;
+      color: var(--ink);
+    }
+    .alert.error { background: #fef2f2; border-color: #fecaca; color: #991b1b; }
+    .alert.success { background: #ecfdf5; border-color: #a7f3d0; color: #065f46; }
+    .article-item {
+      border-bottom: 1px solid var(--line);
+      padding: 14px 0;
+      display: flex;
+      justify-content: space-between;
+      align-items: flex-start;
+      gap: 12px;
+    }
+    .article-item:last-child { border-bottom: none; }
+    .article-thumb {
+      width: 72px;
+      height: 54px;
+      object-fit: cover;
+      border-radius: 4px;
+      border: 1px solid var(--line);
+      flex-shrink: 0;
+    }
+    .article-info { flex: 1; min-width: 0; }
+    .article-item h4 { margin: 0 0 5px; color: var(--ink); font-size: 14px; line-height: 1.35; }
+    .article-meta { font-size: 12px; color: var(--muted); }
+    .badge-cat {
+      display: inline-block;
+      background: #fff0f1;
+      color: var(--red);
+      font-weight: 700;
+      font-size: 10px;
+      padding: 2px 6px;
+      border-radius: 3px;
+      text-transform: uppercase;
+      margin-right: 4px;
+    }
+    .article-actions { display: flex; gap: 6px; flex-shrink: 0; }
+    .hidden { display: none !important; }
+  </style>
+</head>
+<body>
+  <header>
+    <a href="/" class="brand">
+      <img src="/assets/logo-lexpoll-news-footer.png" alt="Lexpoll News" />
+      <span>Admin Redaksi</span>
+    </a>
+    <div class="header-actions">
+      <a href="/" class="btn btn-outline">Lihat Website</a>
+      <button id="logout-btn" class="btn btn-outline hidden" type="button">Keluar</button>
+    </div>
+  </header>
+
+  <main>
+    <div id="status-box" class="alert hidden"></div>
+
+    <section id="auth-section" class="card hidden" style="max-width: 420px; margin: 40px auto;">
+      <h2>Login Admin Lexpoll News</h2>
+      <form id="login-form">
+        <label for="login-username">Username</label>
+        <input id="login-username" type="text" required autocomplete="username" placeholder="admin" />
+        <label for="login-password">Password</label>
+        <input id="login-password" type="password" required autocomplete="current-password" placeholder="••••••••" />
+        <button class="btn" type="submit" id="login-btn" style="width: 100%;">Masuk</button>
+      </form>
+    </section>
+
+    <section id="dashboard-section" class="grid-2 hidden">
+      <div class="card">
+        <h2>Tulis Berita Baru</h2>
+        <form id="article-form">
+          <label for="art-date">Tanggal Publikasi</label>
+          <input id="art-date" type="date" required />
+
+          <label for="art-title">Judul Berita</label>
+          <input id="art-title" type="text" required placeholder="Masukkan judul berita..." />
+
+          <label for="art-author">Penulis / Redaksi</label>
+          <input id="art-author" type="text" value="Tim Redaksi Lexpoll News" required />
+
+          <label for="art-category">Kategori Kanal</label>
+          <select id="art-category" required>
+            <option value="Nasional|nasional">Nasional</option>
+            <option value="Politik|politik">Politik</option>
+            <option value="Hukum|hukum">Hukum</option>
+            <option value="Ekonomi|ekonomi">Ekonomi</option>
+            <option value="Teknologi|teknologi">Teknologi</option>
+            <option value="Olahraga|olahraga">Olahraga</option>
+            <option value="Internasional|internasional">Internasional</option>
+            <option value="Lifestyle|lifestyle">Lifestyle</option>
+          </select>
+
+          <label for="art-image-file">Foto Berita (JPG/PNG/WebP, maks 2 MB)</label>
+          <input id="art-image-file" type="file" accept=".jpg,.jpeg,.png,.webp,image/jpeg,image/png,image/webp" required style="margin-bottom: 12px;" />
+          <div class="hint">Unggah foto utama berita (format JPG, PNG, atau WebP, maks 2 MB).</div>
+          <div id="photo-preview" class="preview-wrap hidden">
+            <img id="photo-preview-img" src="" alt="Preview Foto" />
+          </div>
+
+          <label for="art-content">Isi Berita Lengkap</label>
+          <textarea id="art-content" required placeholder="Tulis isi berita lengkap di sini (pisahkan paragraf dengan baris baru)..."></textarea>
+
+          <button class="btn" type="submit" id="submit-btn">Publikasikan Berita</button>
+        </form>
+      </div>
+
+      <div class="card">
+        <h2>Daftar Berita Terpublikasi</h2>
+        <div id="articles-list">Memuat data...</div>
+      </div>
+    </section>
+  </main>
+
+  <script>
+    (function () {
+      var cfg = window.LEXPOLL_SUPABASE || {};
+      var url = cfg.url || '';
+      var key = cfg.anonKey || '';
+      var TABLE_NAME = cfg.table || 'lexpoll_articles';
+      var BUCKET_NAME = cfg.bucket || 'article-images';
+      var ADMIN_EMAIL = cfg.adminEmail || 'admin@mediarakyatbersuara.my.id';
+      var MAX_FILE_SIZE = 2 * 1024 * 1024; // 2 MB
+
+      var statusBox = document.getElementById('status-box');
+      var authSection = document.getElementById('auth-section');
+      var dashSection = document.getElementById('dashboard-section');
+      var logoutBtn = document.getElementById('logout-btn');
+      var dateInput = document.getElementById('art-date');
+      var fileInput = document.getElementById('art-image-file');
+      var previewWrap = document.getElementById('photo-preview');
+      var previewImg = document.getElementById('photo-preview-img');
+
+      dateInput.value = new Date().toISOString().slice(0, 10);
+
+      function showStatus(msg, type) {
+        statusBox.textContent = msg;
+        statusBox.className = 'alert ' + (type || '');
+        statusBox.classList.remove('hidden');
+      }
+
+      if (!url || !key) {
+        showStatus('Konfigurasi Supabase belum tersedia.', 'error');
+        return;
+      }
+
+      var client = window.supabase.createClient(url, key);
+
+      function slugify(text) {
+        return text.toLowerCase()
+          .replace(/[^a-z0-9\s-]/g, '')
+          .trim()
+          .replace(/\s+/g, '-')
+          .slice(0, 80) + '-' + Date.now().toString(36);
+      }
+
+      function validatePhoto(file) {
+        if (!file) return 'Silakan pilih foto berita.';
+        var validTypes = ['image/jpeg', 'image/png', 'image/webp'];
+        var ext = (file.name.split('.').pop() || '').toLowerCase();
+        if (validTypes.indexOf(file.type) === -1 && ['jpg', 'jpeg', 'png', 'webp'].indexOf(ext) === -1) {
+          return 'Format foto tidak valid. Gunakan file JPG, PNG, atau WebP.';
+        }
+        if (file.size > MAX_FILE_SIZE) {
+          return 'Ukuran foto terlalu besar (' + (file.size / (1024 * 1024)).toFixed(2) + ' MB). Maksimal 2 MB.';
+        }
+        return null;
+      }
+
+      fileInput.addEventListener('change', function () {
+        var file = this.files && this.files[0];
+        if (!file) {
+          previewWrap.classList.add('hidden');
+          return;
+        }
+        var err = validatePhoto(file);
+        if (err) {
+          showStatus(err, 'error');
+          this.value = '';
+          previewWrap.classList.add('hidden');
+          return;
+        }
+        statusBox.classList.add('hidden');
+        var reader = new FileReader();
+        reader.onload = function (ev) {
+          previewImg.src = ev.target.result;
+          previewWrap.classList.remove('hidden');
+        };
+        reader.readAsDataURL(file);
+      });
+
+      async function checkSession() {
+        var res = await client.auth.getSession();
+        var session = res.data && res.data.session;
+        if (session && session.user && session.user.email === ADMIN_EMAIL) {
+          authSection.classList.add('hidden');
+          dashSection.classList.remove('hidden');
+          logoutBtn.classList.remove('hidden');
+          loadArticles();
+        } else {
+          if (session) await client.auth.signOut();
+          authSection.classList.remove('hidden');
+          dashSection.classList.add('hidden');
+          logoutBtn.classList.add('hidden');
+        }
+      }
+
+      document.getElementById('login-form').addEventListener('submit', async function (e) {
+        e.preventDefault();
+        var loginBtn = document.getElementById('login-btn');
+        var username = document.getElementById('login-username').value.trim().toLowerCase();
+        var password = document.getElementById('login-password').value;
+        if (username !== 'admin') {
+          return showStatus('Username tidak valid. Gunakan username: admin', 'error');
+        }
+        loginBtn.disabled = true;
+        loginBtn.textContent = 'Memproses...';
+        try {
+          var res = await client.auth.signInWithPassword({ email: ADMIN_EMAIL, password: password });
+          if (res.error) return showStatus('Login gagal: Username atau password salah.', 'error');
+          statusBox.classList.add('hidden');
+          checkSession();
+        } finally {
+          loginBtn.disabled = false;
+          loginBtn.textContent = 'Masuk';
+        }
+      });
+
+      logoutBtn.addEventListener('click', async function () {
+        await client.auth.signOut();
+        checkSession();
+      });
+
+      async function loadArticles() {
+        var listEl = document.getElementById('articles-list');
+        var res = await client.from(TABLE_NAME).select('*').order('created_at', { ascending: false });
+        if (res.error) {
+          listEl.innerHTML = '<p style="color:#991b1b;">Gagal memuat: ' + res.error.message + '</p>';
+          return;
+        }
+        var rows = res.data || [];
+        if (rows.length === 0) {
+          listEl.innerHTML = '<p style="color:#707782;">Belum ada berita yang dipublikasikan.</p>';
+          return;
+        }
+        listEl.innerHTML = '';
+        rows.forEach(function (row) {
+          var item = document.createElement('div');
+          item.className = 'article-item';
+          var tgl = new Date(row.created_at).toLocaleDateString('id-ID', { day: 'numeric', month: 'short', year: 'numeric' });
+          item.innerHTML =
+            (row.image_url ? '<img class="article-thumb" src="' + row.image_url + '" alt="" />' : '') +
+            '<div class="article-info">' +
+              '<h4>' + row.title.replace(/</g, '&lt;') + '</h4>' +
+              '<div class="article-meta"><span class="badge-cat">' + (row.category || 'Nasional').replace(/</g, '&lt;') + '</span> ' + (row.author || 'Redaksi').replace(/</g, '&lt;') + ' &bull; ' + tgl + '</div>' +
+            '</div>' +
+            '<div class="article-actions">' +
+              '<button class="btn btn-danger" type="button" data-del="' + row.id + '" style="padding:6px 12px;font-size:12px;">Hapus</button>' +
+            '</div>';
+          item.querySelector('[data-del]').addEventListener('click', async function () {
+            var btn = this;
+            if (btn.getAttribute('data-confirm') !== '1') {
+              btn.setAttribute('data-confirm', '1');
+              btn.textContent = 'Yakin Hapus?';
+              btn.style.background = '#7f1d1d';
+              setTimeout(function () {
+                if (btn.isConnected) {
+                  btn.removeAttribute('data-confirm');
+                  btn.textContent = 'Hapus';
+                  btn.style.background = '';
+                }
+              }, 4000);
+              return;
+            }
+            btn.disabled = true;
+            btn.textContent = 'Menghapus...';
+            var d = await client.from(TABLE_NAME).delete().eq('id', row.id).select();
+            if (d.error) {
+              btn.disabled = false;
+              btn.textContent = 'Hapus';
+              return showStatus('Gagal menghapus: ' + d.error.message, 'error');
+            }
+            if (!d.data || d.data.length === 0) {
+              btn.disabled = false;
+              btn.textContent = 'Hapus';
+              return showStatus('Gagal menghapus: Artikel tidak ditemukan atau tidak memiliki izin.', 'error');
+            }
+            showStatus('Berita berhasil dihapus.', 'success');
+            loadArticles();
+          });
+          listEl.appendChild(item);
+        });
+      }
+
+      document.getElementById('article-form').addEventListener('submit', async function (e) {
+        e.preventDefault();
+        var submitBtn = document.getElementById('submit-btn');
+        var dateVal = dateInput.value;
+        var title = document.getElementById('art-title').value.trim();
+        var author = document.getElementById('art-author').value.trim();
+        var catParts = document.getElementById('art-category').value.split('|');
+        var content = document.getElementById('art-content').value.trim();
+        var file = fileInput.files && fileInput.files[0];
+
+        var photoErr = validatePhoto(file);
+        if (photoErr) return showStatus(photoErr, 'error');
+
+        submitBtn.disabled = true;
+        submitBtn.textContent = 'Mengunggah...';
+
+        try {
+          var ext = (file.name.split('.').pop() || 'jpg').toLowerCase();
+          var filePath = 'lexpoll-' + Date.now() + '-' + Math.random().toString(36).slice(2, 8) + '.' + ext;
+          var up = await client.storage.from(BUCKET_NAME).upload(filePath, file, {
+            contentType: file.type || (ext === 'png' ? 'image/png' : 'image/jpeg'),
+            upsert: false
+          });
+          if (up.error) {
+            showStatus('Upload foto gagal: ' + up.error.message, 'error');
+            return;
+          }
+
+          var pub = client.storage.from(BUCKET_NAME).getPublicUrl(filePath);
+          var cleanExcerpt = content.replace(/\s+/g, ' ').trim();
+          var payload = {
+            title: title,
+            slug: slugify(title),
+            category: catParts[0],
+            category_slug: catParts[1],
+            author: author,
+            image_url: pub.data.publicUrl,
+            excerpt: cleanExcerpt.slice(0, 150) + (cleanExcerpt.length > 150 ? '...' : ''),
+            content: content,
+            published: true,
+            created_at: new Date(dateVal + 'T09:00:00+07:00').toISOString()
+          };
+
+          var res = await client.from(TABLE_NAME).insert(payload);
+          if (res.error) {
+            showStatus('Gagal menyimpan berita: ' + res.error.message, 'error');
+            return;
+          }
+
+          showStatus('Berita berhasil dipublikasikan!', 'success');
+          document.getElementById('article-form').reset();
+          dateInput.value = new Date().toISOString().slice(0, 10);
+          document.getElementById('art-author').value = 'Tim Redaksi Lexpoll News';
+          previewWrap.classList.add('hidden');
+          loadArticles();
+        } finally {
+          submitBtn.disabled = false;
+          submitBtn.textContent = 'Publikasikan Berita';
+        }
+      });
+
+      checkSession();
+    })();
+  </script>
+</body>
+</html>
