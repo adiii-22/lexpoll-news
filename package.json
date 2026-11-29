@@ -1,0 +1,10 @@
+{
+  "name": "lexpoll-news",
+  "version": "1.0.0",
+  "description": "Lexpoll News - Portal Berita Aktual, Tajam, dan Terpercaya",
+  "main": "server.js",
+  "scripts": {
+    "start": "node server.js",
+    "dev": "node server.js"
+  }
+}
