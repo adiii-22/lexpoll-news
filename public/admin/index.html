@@ -477,6 +477,12 @@
 
           var pub = client.storage.from(BUCKET_NAME).getPublicUrl(filePath);
           var cleanExcerpt = content.replace(/\s+/g, ' ').trim();
+          var now = new Date();
+          var todayStr = now.toISOString().slice(0, 10);
+          var createdIso = (dateVal === todayStr)
+            ? now.toISOString()
+            : new Date(dateVal + 'T' + now.toTimeString().slice(0, 8) + '+07:00').toISOString();
+
           var payload = {
             title: title,
             slug: slugify(title),
@@ -487,7 +493,7 @@
             excerpt: cleanExcerpt.slice(0, 150) + (cleanExcerpt.length > 150 ? '...' : ''),
             content: content,
             published: true,
-            created_at: new Date(dateVal + 'T09:00:00+07:00').toISOString()
+            created_at: createdIso
           };
 
           var res = await client.from(TABLE_NAME).insert(payload);
