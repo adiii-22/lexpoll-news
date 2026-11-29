@@ -60,3 +60,40 @@ create policy "Authenticated users can delete lexpoll articles"
 insert into storage.buckets (id, name, public)
 values ('article-images', 'article-images', true)
 on conflict (id) do nothing;
+
+-- Tabel Kategori Berita
+create table if not exists public.lexpoll_categories (
+  id uuid primary key default gen_random_uuid(),
+  name text not null,
+  slug text unique not null,
+  sort_order int not null default 0,
+  created_at timestamptz not null default now()
+);
+
+alter table public.lexpoll_categories enable row level security;
+
+grant select on public.lexpoll_categories to anon, authenticated;
+grant insert, update, delete on public.lexpoll_categories to authenticated;
+
+create policy "Public can read lexpoll categories"
+  on public.lexpoll_categories
+  for select
+  to anon, authenticated
+  using (true);
+
+insert into public.lexpoll_categories (name, slug, sort_order)
+values
+  ('Nasional', 'nasional', 1),
+  ('Politik', 'politik', 2),
+  ('Opini', 'opini', 3),
+  ('Hukum', 'hukum', 4),
+  ('HAM', 'ham', 5),
+  ('Kebijakan Publik', 'kebijakan-publik', 6),
+  ('Ekonomi', 'ekonomi', 7),
+  ('Teknologi', 'teknologi', 8),
+  ('Olahraga', 'olahraga', 9),
+  ('Internasional', 'internasional', 10),
+  ('Lifestyle', 'lifestyle', 11)
+on conflict (slug) do update set
+  name = excluded.name,
+  sort_order = excluded.sort_order;
