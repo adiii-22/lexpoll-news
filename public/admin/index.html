@@ -243,9 +243,9 @@
             <option value="Lifestyle|lifestyle">Lifestyle</option>
           </select>
 
-          <label for="art-image-file">Foto Berita (JPG/PNG/WebP, maks 2 MB)</label>
+          <label for="art-image-file">Foto Berita (JPG/PNG/WebP, maks 5 MB)</label>
           <input id="art-image-file" type="file" accept=".jpg,.jpeg,.png,.webp,image/jpeg,image/png,image/webp" required style="margin-bottom: 12px;" />
-          <div class="hint">Unggah foto utama berita (format JPG, PNG, atau WebP, maks 2 MB).</div>
+          <div class="hint">Unggah foto utama berita (format JPG, PNG, atau WebP, maks 5 MB).</div>
           <div id="photo-preview" class="preview-wrap hidden">
             <img id="photo-preview-img" src="" alt="Preview Foto" />
           </div>
@@ -272,7 +272,7 @@
       var TABLE_NAME = cfg.table || 'lexpoll_articles';
       var BUCKET_NAME = cfg.bucket || 'article-images';
       var ADMIN_EMAIL = cfg.adminEmail || 'admin@mediarakyatbersuara.my.id';
-      var MAX_FILE_SIZE = 2 * 1024 * 1024; // 2 MB
+      var MAX_FILE_SIZE = 5 * 1024 * 1024; // 5 MB
 
       var statusBox = document.getElementById('status-box');
       var authSection = document.getElementById('auth-section');
@@ -289,6 +289,7 @@
         statusBox.textContent = msg;
         statusBox.className = 'alert ' + (type || '');
         statusBox.classList.remove('hidden');
+        statusBox.scrollIntoView({ behavior: 'smooth', block: 'nearest' });
       }
 
       if (!url || !key) {
@@ -314,7 +315,7 @@
           return 'Format foto tidak valid. Gunakan file JPG, PNG, atau WebP.';
         }
         if (file.size > MAX_FILE_SIZE) {
-          return 'Ukuran foto terlalu besar (' + (file.size / (1024 * 1024)).toFixed(2) + ' MB). Maksimal 2 MB.';
+          return 'Ukuran foto terlalu besar (' + (file.size / (1024 * 1024)).toFixed(2) + ' MB). Maksimal 5 MB.';
         }
         return null;
       }
@@ -462,9 +463,10 @@
 
         try {
           var ext = (file.name.split('.').pop() || 'jpg').toLowerCase();
+          var fallbackMime = ext === 'png' ? 'image/png' : (ext === 'webp' ? 'image/webp' : 'image/jpeg');
           var filePath = 'lexpoll-' + Date.now() + '-' + Math.random().toString(36).slice(2, 8) + '.' + ext;
           var up = await client.storage.from(BUCKET_NAME).upload(filePath, file, {
-            contentType: file.type || (ext === 'png' ? 'image/png' : 'image/jpeg'),
+            contentType: file.type || fallbackMime,
             upsert: false
           });
           if (up.error) {
