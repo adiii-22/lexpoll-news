@@ -19,50 +19,290 @@
   <style>
     :root{--red:#c8101e;--red2:#ed1c24;--ink:#17191d;--muted:#707782;--line:#e8e9ec;--paper:#f5f6f8;--blue:#172b4d;--max:1180px}
     *{box-sizing:border-box}html{scroll-behavior:smooth}body{margin:0;background:#fff;color:var(--ink);font-family:Arial,Helvetica,sans-serif;line-height:1.55}a{color:inherit;text-decoration:none}.wrap{width:min(var(--max),calc(100% - 36px));margin:auto}
-    .topline{background:#17191d;color:#dfe2e7;font-size:12px}.topline .wrap{display:flex;justify-content:space-between;align-items:center;padding:7px 0}.topline-right{display:flex;align-items:center;gap:14px}.admin-link{color:#fff;background:#2a2e35;padding:3px 9px;border-radius:3px;font-weight:700;font-size:11px}.admin-link:hover{background:var(--red)}
-    .masthead{padding:13px 0 10px}.masthead-row{display:flex;align-items:center;justify-content:space-between;gap:24px}.brand img{width:250px;max-width:52vw;height:auto;display:block}.tagline{color:var(--muted);font-size:13px;text-align:right}.search{display:flex;border:1px solid var(--line);border-radius:5px;overflow:hidden;width:260px}.search input{border:0;outline:0;padding:10px 12px;min-width:0;flex:1}.search button{border:0;background:var(--red);color:white;padding:0 14px;cursor:pointer;font-weight:bold}
-    .nav{background:var(--red);color:#fff;box-shadow:0 2px 5px #00000014}.nav .wrap{display:flex;align-items:center;gap:0;overflow-x:auto;scrollbar-width:none}.nav a{white-space:nowrap;padding:13px 15px;font-size:13px;font-weight:700;cursor:pointer}.nav a:hover,.nav a.active{background:#a80d18}.subnav{border-bottom:1px solid var(--line);background:#fff}.subnav .wrap{display:flex;gap:22px;overflow:auto;white-space:nowrap;padding:9px 0;font-size:12px;color:#5f6670}.subnav a:hover{color:var(--red)}
-    .breaking{margin:20px auto 18px;background:#fff5f5;border:1px solid #f4d5d8;border-left:4px solid var(--red);padding:10px 14px;display:flex;gap:12px;align-items:center;font-size:13px}.breaking b{color:var(--red);white-space:nowrap}.breaking span{color:#434951}
+    .topline{background:#17191d;color:#dfe2e7;font-size:12px}.topline .wrap{display:flex;justify-content:space-between;align-items:center;padding:7px 0}
+    .masthead{padding:13px 0 10px}.masthead-row{display:flex;align-items:center;justify-content:space-between;gap:24px}.brand{cursor:pointer}.brand img{width:250px;max-width:52vw;height:auto;display:block}.tagline{color:var(--muted);font-size:13px;text-align:right}.search{display:flex;border:1px solid var(--line);border-radius:5px;overflow:hidden;width:260px}.search input{border:0;outline:0;padding:10px 12px;min-width:0;flex:1}.search button{border:0;background:var(--red);color:white;padding:0 14px;cursor:pointer;font-weight:bold}
+    .nav{background:var(--red);color:#fff;box-shadow:0 2px 5px #00000014}.nav .wrap{display:flex;align-items:center;gap:0;overflow-x:auto;scrollbar-width:none;-ms-overflow-style:none;-webkit-overflow-scrolling:touch;touch-action:pan-x}.nav .wrap::-webkit-scrollbar{display:none}.nav a{white-space:nowrap;padding:13px 15px;font-size:13px;font-weight:700;cursor:pointer;flex-shrink:0}.nav a:hover,.nav a.active{background:#a80d18}.subnav{border-bottom:1px solid var(--line);background:#fff}.subnav .wrap{display:flex;gap:22px;overflow-x:auto;scrollbar-width:none;-ms-overflow-style:none;white-space:nowrap;padding:9px 0;font-size:12px;color:#5f6670;-webkit-overflow-scrolling:touch;touch-action:pan-x}.subnav .wrap::-webkit-scrollbar{display:none}.subnav a{cursor:pointer;flex-shrink:0}.subnav a:hover{color:var(--red)}
+    .breaking{margin:20px auto 18px;background:#fff5f5;border:1px solid #f4d5d8;border-left:4px solid var(--red);padding:10px 14px;display:flex;gap:12px;align-items:center;font-size:13px;cursor:pointer;transition:.15s}.breaking:hover{background:#ffecec}.breaking b{color:var(--red);white-space:nowrap}.breaking span{color:#434951;font-weight:600}
     .section-title{display:flex;align-items:center;gap:10px;margin:0 0 14px;font-size:19px;font-weight:800}.section-title:before{content:"";height:22px;width:5px;background:var(--red);border-radius:2px}.section-title small{margin-left:auto;color:var(--red);font-size:12px;font-weight:700}
-    .hero-grid{display:grid;grid-template-columns:1.55fr 1fr;gap:18px}.lead{position:relative;min-height:370px;border-radius:7px;overflow:hidden;background:linear-gradient(0deg,#101318e8,#10131800 70%),url('https://images.unsplash.com/photo-1529107386315-e1a2ed48a620?auto=format&fit=crop&w=1300&q=85') center/cover;color:white;display:flex;align-items:end;cursor:pointer}.lead-content{padding:26px;max-width:720px}.kicker{display:inline-block;background:var(--red);color:#fff;padding:4px 8px;border-radius:3px;font-size:11px;font-weight:800;text-transform:uppercase;letter-spacing:.4px}.lead h1{font-size:clamp(25px,3.2vw,38px);line-height:1.13;margin:12px 0}.meta{font-size:12px;color:#aeb5bf}.lead .meta{color:#e1e4e8}.side-leads{display:grid;grid-template-rows:1fr 1fr;gap:18px}.side-card{display:grid;grid-template-columns:42% 1fr;gap:13px;min-height:175px;border-bottom:1px solid var(--line);padding-bottom:14px;cursor:pointer}.thumb{border-radius:5px;background-size:cover;background-position:center;min-height:130px}.side-card h3{font-size:17px;line-height:1.3;margin:8px 0}.side-card p{font-size:12px;color:var(--muted);margin:0}
-    .content-layout{display:grid;grid-template-columns:minmax(0,2fr) minmax(250px,.85fr);gap:30px;margin-top:34px}.news-list{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:20px}.news-card{border:1px solid var(--line);border-radius:6px;overflow:hidden;background:#fff;transition:.2s;cursor:pointer}.news-card:hover{transform:translateY(-3px);box-shadow:0 8px 22px #172b4d12}.news-img{height:165px;background-size:cover;background-position:center}.news-body{padding:13px}.news-body .category{font-size:10px;color:var(--red);font-weight:800;text-transform:uppercase}.news-body h3{font-size:17px;line-height:1.32;margin:6px 0 8px}.news-body p{font-size:12px;color:var(--muted);margin:0 0 9px}.news-body .meta{color:#9299a3}
-    .sidebar-box{border:1px solid var(--line);border-radius:6px;padding:17px;margin-bottom:18px}.sidebar-box h3{font-size:17px;margin:0 0 13px;padding-bottom:10px;border-bottom:2px solid var(--red)}.popular{list-style:none;margin:0;padding:0;counter-reset:rank}.popular li{counter-increment:rank;display:grid;grid-template-columns:30px 1fr;gap:8px;padding:10px 0;border-bottom:1px solid var(--line);font-size:13px;font-weight:700;cursor:pointer}.popular li:hover{color:var(--red)}.popular li:before{content:counter(rank,decimal-leading-zero);font-size:19px;color:var(--red);font-weight:900}.popular li:last-child{border:0}.taglist{display:flex;flex-wrap:wrap;gap:7px}.taglist a{font-size:11px;padding:6px 9px;border:1px solid var(--line);border-radius:20px;color:#5d6570;cursor:pointer}.taglist a:hover{border-color:var(--red);color:var(--red)}
-    .article{margin-top:40px;padding:28px 0;border-top:1px solid var(--line)}.article-layout{display:grid;grid-template-columns:minmax(0,760px) 1fr;gap:32px}.article h2{font-size:clamp(27px,3vw,36px);line-height:1.18;margin:12px 0}.article .dek{font-size:17px;color:#606873;margin:0 0 16px}.byline{font-size:12px;color:var(--muted);border-bottom:1px solid var(--line);padding-bottom:16px}.article-cover{width:100%;height:350px;object-fit:cover;border-radius:6px;margin:20px 0 8px}.caption{font-size:11px;color:#858c95;margin-bottom:20px}.article-text{font-family:Georgia,serif;font-size:17px;line-height:1.85;color:#30343a}.article-text h3{font-family:Arial,sans-serif;font-size:20px;margin:25px 0 8px}.article-text p{margin:0 0 18px}.sample-note{background:#fff8e8;border:1px solid #f0dfb5;border-radius:5px;padding:12px 14px;font:12px/1.6 Arial;color:#73551b;margin:18px 0}.article-aside{background:var(--paper);padding:18px;border-radius:6px;height:max-content}.article-aside h3{font-size:15px;margin:0 0 10px}.article-aside p{font-size:13px;color:#626a74;margin:0}
-    footer{margin-top:45px;background:#17191d;color:#dce0e6}.footer-main{padding:35px 0;display:grid;grid-template-columns:1.5fr 1fr 1fr;gap:30px}.footer-logo{width:220px;max-width:100%;height:auto;display:block;filter:drop-shadow(0 1px 2px #0005)}footer p,footer a{font-size:12px;color:#aeb5bf}footer h4{color:white;margin:0 0 12px}.footer-links{display:grid;gap:7px}.copyright{border-top:1px solid #34383f;padding:14px 0;font-size:11px;color:#9098a3}.mobile-menu{display:none}
-    @media(max-width:800px){.tagline,.search{display:none}.hero-grid,.content-layout,.article-layout{grid-template-columns:1fr}.lead{min-height:330px}.side-leads{grid-template-columns:1fr 1fr;grid-template-rows:auto}.side-card{grid-template-columns:1fr}.side-card .thumb{height:120px}.content-layout{gap:22px}.article-aside{order:-1}.footer-main{grid-template-columns:1fr 1fr}}
-    @media(max-width:540px){.wrap{width:min(100% - 24px,var(--max))}.brand img{width:205px}.topline .wrap{font-size:10px}.nav a{padding:12px 12px;font-size:12px}.breaking{font-size:11px}.hero-grid{gap:14px}.lead{min-height:300px}.lead-content{padding:18px}.side-leads{grid-template-columns:1fr}.side-card{grid-template-columns:38% 1fr;min-height:0}.side-card .thumb{height:105px}.side-card h3{font-size:14px}.news-list{grid-template-columns:1fr 1fr;gap:10px}.news-img{height:115px}.news-body{padding:10px}.news-body h3{font-size:14px}.news-body p{display:none}.article-cover{height:220px}.article-text{font-size:16px}.footer-main{grid-template-columns:1fr}.section-title{font-size:17px}}
+    .hero-grid{display:grid;grid-template-columns:1.55fr 1fr;gap:18px}.lead{position:relative;min-height:370px;border-radius:7px;overflow:hidden;background:#17191d;color:white;display:flex;align-items:end;cursor:pointer;transition:.2s}.lead:hover{opacity:.96}.lead-content{padding:26px;max-width:720px}.kicker{display:inline-block;background:var(--red);color:#fff;padding:4px 8px;border-radius:3px;font-size:11px;font-weight:800;text-transform:uppercase;letter-spacing:.4px}.lead h1{font-size:clamp(25px,3.2vw,38px);line-height:1.13;margin:12px 0}.meta{font-size:12px;color:#aeb5bf}.lead .meta{color:#e1e4e8}.side-leads{display:grid;grid-template-rows:1fr 1fr;gap:18px}.side-card{display:grid;grid-template-columns:42% 1fr;gap:13px;min-height:175px;border-bottom:1px solid var(--line);padding-bottom:14px;cursor:pointer;transition:.2s}.side-card:hover h3{color:var(--red)}.thumb{border-radius:5px;background-size:cover;background-position:center;min-height:130px;background-color:#eee}.side-card h3{font-size:17px;line-height:1.3;margin:8px 0;transition:.15s}.side-card p{font-size:12px;color:var(--muted);margin:0}
+    .content-layout{display:grid;grid-template-columns:minmax(0,2fr) minmax(250px,.85fr);gap:30px;margin-top:34px}.news-list{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:20px}.news-card{border:1px solid var(--line);border-radius:6px;overflow:hidden;background:#fff;transition:.2s;cursor:pointer;display:flex;flex-direction:column}.news-card:hover{transform:translateY(-3px);box-shadow:0 8px 22px #172b4d12}.news-card:hover h3{color:var(--red)}.news-img{height:165px;background-size:cover;background-position:center;background-color:#eee}.news-body{padding:13px;display:flex;flex-direction:column;flex:1}.news-body .category{font-size:10px;color:var(--red);font-weight:800;text-transform:uppercase}.news-body h3{font-size:17px;line-height:1.32;margin:6px 0 8px;transition:.15s}.news-body p{font-size:12px;color:var(--muted);margin:0 0 11px;flex:1}.news-body .meta{color:#9299a3;display:flex;justify-content:space-between;align-items:center}.read-more-link{color:var(--red);font-weight:700;font-size:11px}
+    .sidebar-box{border:1px solid var(--line);border-radius:6px;padding:17px;margin-bottom:18px}.sidebar-box h3{font-size:17px;margin:0 0 13px;padding-bottom:10px;border-bottom:2px solid var(--red)}.popular{list-style:none;margin:0;padding:0;counter-reset:rank}.popular li{counter-increment:rank;display:grid;grid-template-columns:30px 1fr;gap:8px;padding:10px 0;border-bottom:1px solid var(--line);font-size:13px;font-weight:700;cursor:pointer;transition:.15s}.popular li:hover{color:var(--red)}.popular li:before{content:counter(rank,decimal-leading-zero);font-size:19px;color:var(--red);font-weight:900}.popular li:last-child{border:0}.taglist{display:flex;flex-wrap:wrap;gap:7px}.taglist a{font-size:11px;padding:6px 9px;border:1px solid var(--line);border-radius:20px;color:#5d6570;cursor:pointer}.taglist a:hover{border-color:var(--red);color:var(--red)}
+    .article{margin-top:26px;padding:24px 0 36px}.article-header-bar{display:flex;align-items:center;justify-content:space-between;gap:12px;margin-bottom:18px;padding-bottom:14px;border-bottom:1px solid var(--line)}.back-btn{display:inline-flex;align-items:center;gap:6px;background:var(--paper);border:1px solid var(--line);color:var(--ink);padding:8px 14px;border-radius:5px;font-size:13px;font-weight:700;cursor:pointer;transition:.15s}.back-btn:hover{background:var(--red);color:#fff;border-color:var(--red)}.breadcrumb{font-size:12px;color:var(--muted)}.breadcrumb b{color:var(--red)}
+    .article-layout{display:grid;grid-template-columns:minmax(0,760px) 1fr;gap:32px}.article h1.detail-title{font-size:clamp(26px,3vw,36px);line-height:1.2;margin:12px 0}.article .dek{font-size:17px;color:#606873;margin:0 0 16px}.byline{font-size:12px;color:var(--muted);border-bottom:1px solid var(--line);padding-bottom:16px}.article-cover{width:100%;max-height:430px;object-fit:cover;border-radius:6px;margin:20px 0 8px;background:#eee}.caption{font-size:11px;color:#858c95;margin-bottom:20px}.article-text{font-family:Georgia,serif;font-size:17px;line-height:1.85;color:#30343a}.article-text h3{font-family:Arial,sans-serif;font-size:20px;margin:25px 0 8px}.article-text p{margin:0 0 18px}.article-aside{background:var(--paper);padding:18px;border-radius:6px;height:max-content}.article-aside h3{font-size:16px;margin:0 0 12px;padding-bottom:8px;border-bottom:2px solid var(--red)}.related-item{padding:10px 0;border-bottom:1px solid var(--line);cursor:pointer}.related-item:last-child{border:0}.related-item span{font-size:10px;color:var(--red);font-weight:800;text-transform:uppercase;display:block}.related-item h4{font-size:13px;margin:4px 0;line-height:1.35;transition:.15s}.related-item:hover h4{color:var(--red)}.related-item small{font-size:11px;color:var(--muted)}
+    .loading-state{padding:40px 20px;text-align:center;color:var(--muted);font-size:14px;grid-column:1/-1}
+    .archive-list{display:grid;gap:10px}
+    .archive-year{border-bottom:1px solid var(--line);padding-bottom:10px}
+    .archive-year:last-child{border-bottom:0;padding-bottom:0}
+    .archive-year-btn{width:100%;display:flex;justify-content:space-between;align-items:center;background:none;border:0;padding:4px 0;font-size:14px;font-weight:800;color:var(--ink);cursor:pointer;text-align:left}
+    .archive-year-btn:hover,.archive-year-btn.active{color:var(--red)}
+    .archive-months{display:grid;gap:4px;margin-top:6px;padding-left:10px}
+    .archive-month-btn{width:100%;display:flex;justify-content:space-between;align-items:center;background:none;border:0;padding:4px 6px;border-radius:4px;font-size:12px;color:#4f5660;cursor:pointer;text-align:left;transition:.15s}
+    .archive-month-btn:hover,.archive-month-btn.active{background:#fff5f5;color:var(--red);font-weight:700}
+    .archive-count{font-size:11px;color:var(--muted);background:var(--paper);padding:1px 7px;border-radius:10px}
+    .archive-month-btn.active .archive-count,.archive-year-btn.active .archive-count{background:var(--red);color:#fff}
+    .pagination{display:flex;justify-content:center;align-items:center;flex-wrap:wrap;gap:8px;margin-top:24px}
+    .page-btn{min-width:36px;height:36px;padding:0 11px;border:1px solid var(--line);background:#fff;color:var(--ink);border-radius:5px;font-size:13px;font-weight:700;cursor:pointer;transition:.15s;display:inline-flex;align-items:center;justify-content:center}
+    .page-btn:hover:not(:disabled){border-color:var(--red);color:var(--red)}
+    .page-btn.active{background:var(--red);border-color:var(--red);color:#fff}
+    .page-btn:disabled{opacity:.4;cursor:default}
+    .archive-page-head{margin-bottom:20px}
+    .archive-filter-bar{display:flex;flex-wrap:wrap;align-items:center;gap:10px;margin:14px 0 22px}
+    .archive-select{padding:8px 12px;border:1px solid var(--line);background:#fff;color:var(--ink);border-radius:5px;font-size:13px;font-weight:700;cursor:pointer;outline:none}
+    .archive-select:focus{border-color:var(--red)}
+    .archive-reset-btn{padding:8px 12px;border:1px solid var(--line);background:var(--paper);color:var(--ink);border-radius:5px;font-size:12px;font-weight:700;cursor:pointer}
+    .archive-reset-btn:hover{border-color:var(--red);color:var(--red)}
+    .archive-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:16px 24px}
+    .archive-card{display:grid;grid-template-columns:150px 1fr;gap:14px;align-items:start;padding-bottom:14px;border-bottom:1px solid var(--line);cursor:pointer;transition:.15s}
+    .archive-card:hover h3{color:var(--red)}
+    .archive-thumb{width:150px;height:96px;border-radius:5px;background-size:cover;background-position:center;background-color:#eee}
+    .archive-info h3{font-size:15px;line-height:1.35;margin:6px 0 6px;transition:.15s}
+    .archive-info p{font-size:12px;color:var(--muted);margin:0}
+    @media(max-width:800px){.archive-grid{grid-template-columns:1fr;gap:14px}}
+    @media(max-width:540px){.archive-card{grid-template-columns:120px 1fr;gap:12px}.archive-thumb{width:120px;height:82px}.archive-info h3{font-size:14px}}
+    .hidden{display:none!important}
+    footer{margin-top:45px;background:#17191d;color:#dce0e6}.footer-main{padding:35px 0;display:grid;grid-template-columns:1.5fr 1fr 1fr;gap:30px}.footer-logo{width:220px;max-width:100%;height:auto;display:block;filter:drop-shadow(0 1px 2px #0005)}footer p,footer a{font-size:12px;color:#aeb5bf;cursor:pointer}footer a:hover{color:#fff}footer h4{color:white;margin:0 0 12px}.footer-links{display:grid;gap:7px}.copyright{border-top:1px solid #34383f;padding:14px 0;font-size:11px;color:#9098a3}
+    @media(max-width:800px){
+      .masthead-row{flex-wrap:wrap;gap:12px}
+      .brand img{width:210px}
+      .tagline{display:block;font-size:12px;text-align:right;margin-left:auto}
+      .search{display:flex;width:100%}
+      .hero-grid,.content-layout,.article-layout{grid-template-columns:1fr}
+      .lead{min-height:310px}
+      .side-leads{grid-template-columns:1fr 1fr;grid-template-rows:auto;gap:14px}
+      .side-card{grid-template-columns:1fr;min-height:0}
+      .side-card .thumb{height:135px}
+      .content-layout{gap:24px;margin-top:24px}
+      .footer-main{grid-template-columns:1fr 1fr}
+    }
+    @media(max-width:540px){
+      .wrap{width:min(100% - 24px,var(--max))}
+      .topline .wrap{flex-wrap:wrap;gap:4px 10px;font-size:11px;padding:6px 0}
+      .topline-right{width:100%;justify-content:space-between;gap:8px}
+      .masthead{padding:10px 0}
+      .masthead-row{flex-direction:column;align-items:stretch;gap:10px}
+      .brand{display:flex;justify-content:center}
+      .brand img{width:200px;max-width:65vw}
+      .tagline{display:block;text-align:center;font-size:12px;margin:0}
+      .search{display:flex;width:100%}
+      .search input{padding:9px 12px;font-size:13px}
+      .nav .wrap{width:100%;padding:0 12px;-webkit-overflow-scrolling:touch}
+      .nav a{padding:11px 12px;font-size:12px}
+      .subnav .wrap{width:100%;padding:8px 12px;gap:16px;font-size:12px}
+      .breaking{flex-direction:column;align-items:flex-start;gap:4px;font-size:12px;padding:10px 12px;margin:14px auto}
+      .section-title{font-size:17px}
+      .hero-grid{gap:14px}
+      .lead{min-height:270px}
+      .lead-content{padding:16px}
+      .lead h1{font-size:21px;margin:8px 0}
+      .side-leads{grid-template-columns:1fr;gap:12px}
+      .side-card{grid-template-columns:38% 1fr;min-height:0;gap:12px;padding-bottom:12px}
+      .side-card .thumb{height:95px;min-height:95px}
+      .side-card h3{font-size:14px;margin:6px 0}
+      .news-list{grid-template-columns:1fr;gap:14px}
+      .news-img{height:175px}
+      .news-body{padding:13px}
+      .news-body h3{font-size:16px;margin:6px 0}
+      .news-body p{display:block;font-size:13px;margin:0 0 10px}
+      .article{margin-top:16px;padding:16px 0 28px}
+      .article-header-bar{flex-direction:column;align-items:flex-start;gap:8px}
+      .article h1.detail-title{font-size:23px}
+      .article .dek{font-size:15px}
+      .article-cover{height:220px}
+      .article-text{font-size:16px}
+      .footer-main{grid-template-columns:1fr;gap:22px;padding:26px 0}
+    }
   </style>
 </head>
 <body>
-  <div class="topline"><div class="wrap"><span id="currentDateText">Sabtu, 28 November 2026</span><div class="topline-right"><span>Informasi aktual • Tajam • Terpercaya</span><a class="admin-link" href="/admin">Login Admin</a></div></div></div>
-  <header class="masthead"><div class="wrap masthead-row"><a class="brand" href="#home" aria-label="Lexpoll News Beranda" onclick="filterByCategory('all')"><img alt="Lexpoll News" src="/assets/logo-lexpoll-news.png"></a><div class="tagline">Menyajikan fakta, mengawal informasi.<br><b>Berita Indonesia dan Dunia</b></div><form class="search" onsubmit="event.preventDefault();searchNews()"><input id="searchInput" type="search" placeholder="Cari berita..." aria-label="Cari berita"><button type="submit">Cari</button></form></div></header>
-  <nav class="nav"><div class="wrap" id="mainNav"><a class="active" data-cat="all" href="#home">HOME</a><a data-cat="nasional" href="#terbaru">NASIONAL</a><a data-cat="politik" href="#terbaru">POLITIK</a><a data-cat="hukum" href="#terbaru">HUKUM</a><a data-cat="ekonomi" href="#terbaru">EKONOMI</a><a data-cat="teknologi" href="#terbaru">TEKNOLOGI</a><a data-cat="olahraga" href="#terbaru">OLAHRAGA</a><a data-cat="internasional" href="#terbaru">INTERNASIONAL</a><a data-cat="lifestyle" href="#terbaru">LIFESTYLE</a></div></nav>
-  <div class="subnav"><div class="wrap"><a href="#terbaru" onclick="filterByCategory('all')">Berita Terbaru</a><a href="#populer">Terpopuler</a><a href="#analisis">Analisis</a><a href="#video">Video</a><a href="#foto">Foto</a><a href="#artikel">Opini &amp; Artikel</a></div></div>
+  <div class="topline">
+    <div class="wrap">
+      <span id="currentDateText">Memuat tanggal...</span>
+      <span>Informasi aktual • Tajam • Terpercaya</span>
+    </div>
+  </div>
+
+  <header class="masthead">
+    <div class="wrap masthead-row">
+      <a class="brand" aria-label="Lexpoll News Beranda" onclick="goHome('all')">
+        <img alt="Lexpoll News" src="/assets/logo-lexpoll-news.png?v=2">
+      </a>
+      <div class="tagline">Mengabarkan, Menganalisis dan Mencerahkan<br><b>Berita Indonesia dan Dunia</b></div>
+      <form class="search" onsubmit="event.preventDefault();searchNews()">
+        <input id="searchInput" type="search" placeholder="Cari berita..." aria-label="Cari berita">
+        <button type="submit">Cari</button>
+      </form>
+    </div>
+  </header>
+
+  <nav class="nav">
+    <div class="wrap" id="mainNav">
+      <a class="active" data-cat="all" onclick="goHome('all')">HOME</a>
+      <a data-cat="nasional" onclick="goHome('nasional')">NASIONAL</a>
+      <a data-cat="politik" onclick="goHome('politik')">POLITIK</a>
+      <a data-cat="hukum" onclick="goHome('hukum')">HUKUM</a>
+      <a data-cat="ham" onclick="goHome('ham')">HAM</a>
+      <a data-cat="kebijakan-publik" onclick="goHome('kebijakan-publik')">KEBIJAKAN PUBLIK</a>
+      <a data-cat="ekonomi" onclick="goHome('ekonomi')">EKONOMI</a>
+      <a data-cat="teknologi" onclick="goHome('teknologi')">TEKNOLOGI</a>
+      <a data-cat="olahraga" onclick="goHome('olahraga')">OLAHRAGA</a>
+      <a data-cat="internasional" onclick="goHome('internasional')">INTERNASIONAL</a>
+      <a data-cat="lifestyle" onclick="goHome('lifestyle')">LIFESTYLE</a>
+    </div>
+  </nav>
+
+  <div class="subnav">
+    <div class="wrap">
+      <a onclick="goHome('all')">Berita Terbaru</a>
+      <a onclick="scrollToSection('populer')">Terpopuler</a>
+      <a onclick="openArchivePage(null, null, true)">Arsip</a>
+      <a onclick="goHome('politik')">Analisis</a>
+      <a onclick="goHome('teknologi')">Teknologi</a>
+      <a onclick="goHome('ekonomi')">Ekonomi</a>
+      <a onclick="openLatestArticle()">Berita Pilihan</a>
+    </div>
+  </div>
+
   <main id="home" class="wrap">
-    <div class="breaking"><b>UPDATE TERKINI</b><span id="breakingText">Lexpoll News menyajikan informasi pilihan dan perkembangan terbaru untuk Anda.</span></div>
-    <section><h2 class="section-title">Berita Utama <small>FOKUS HARI INI</small></h2><div class="hero-grid" id="heroGrid">
-      <a class="lead" id="heroLead" href="#artikel"><div class="lead-content"><span class="kicker" id="heroLeadCat">Nasional</span><h1 id="heroLeadTitle">Kolaborasi Warga dan Pemerintah Jadi Kunci Membangun Kota yang Lebih Tangguh</h1><div class="meta" id="heroLeadMeta">Redaksi Lexpoll News · 28 November 2026 · 5 menit baca</div></div></a>
-      <div class="side-leads" id="heroSideLeads">
-        <article class="side-card"><div class="thumb" style="background-image:url('https://images.unsplash.com/photo-1526304640581-d334cdbbf45e?auto=format&fit=crop&w=600&q=80')"></div><div><span class="kicker">Ekonomi</span><h3>Transformasi Digital Membuka Peluang Baru bagi Pelaku UMKM</h3><p>28 November 2026 · 4 menit baca</p></div></article>
-        <article class="side-card"><div class="thumb" style="background-image:url('https://images.unsplash.com/photo-1451187580459-43490279c0fa?auto=format&fit=crop&w=600&q=80')"></div><div><span class="kicker">Teknologi</span><h3>Literasi Digital Semakin Penting di Tengah Arus Informasi</h3><p>28 November 2026 · 3 menit baca</p></div></article>
+    <div class="breaking" id="breakingBar" title="Klik untuk membaca detail berita">
+      <b>UPDATE TERKINI</b>
+      <span id="breakingText">Memuat berita terbaru dari database...</span>
+    </div>
+
+    <!-- TAMPILAN BERANDA (DAFTAR BERITA DARI DATABASE) -->
+    <div id="homeView">
+      <section id="heroSection">
+        <h2 class="section-title">Berita Utama <small>FOKUS HARI INI</small></h2>
+        <div class="hero-grid" id="heroGrid">
+          <a class="lead" id="heroLead">
+            <div class="lead-content">
+              <span class="kicker" id="heroLeadCat">Memuat...</span>
+              <h1 id="heroLeadTitle">Memuat Berita Utama dari Database...</h1>
+              <div class="meta" id="heroLeadMeta">Tim Redaksi Lexpoll News</div>
+            </div>
+          </a>
+          <div class="side-leads" id="heroSideLeads">
+            <div class="loading-state">Memuat berita pilihan...</div>
+          </div>
+        </div>
+      </section>
+
+      <div class="content-layout">
+        <section id="terbaru">
+          <h2 class="section-title">
+            <span id="latestSectionTitle">Berita Terbaru</span>
+            <small><a onclick="goHome('all')">LIHAT SEMUA →</a></small>
+          </h2>
+          <div class="news-list" id="newsList">
+            <div class="loading-state">Memuat daftar berita dari database Supabase...</div>
+          </div>
+          <div class="pagination hidden" id="newsPagination"></div>
+        </section>
+
+        <aside>
+          <div class="sidebar-box" id="populer">
+            <h3>Terpopuler</h3>
+            <ol class="popular" id="popularList">
+              <li>Memuat berita terpopuler...</li>
+            </ol>
+          </div>
+          <div class="sidebar-box">
+            <h3>Topik Pilihan</h3>
+            <div class="taglist">
+              <a onclick="goHome('nasional')">Nasional</a>
+              <a onclick="goHome('politik')">Politik</a>
+              <a onclick="goHome('hukum')">Hukum</a>
+              <a onclick="goHome('ham')">HAM</a>
+              <a onclick="goHome('kebijakan-publik')">Kebijakan Publik</a>
+              <a onclick="goHome('ekonomi')">Ekonomi</a>
+              <a onclick="goHome('teknologi')">Teknologi</a>
+              <a onclick="goHome('olahraga')">Olahraga</a>
+              <a onclick="goHome('internasional')">Internasional</a>
+              <a onclick="goHome('lifestyle')">Lifestyle</a>
+            </div>
+          </div>
+          <div class="sidebar-box" id="arsip">
+            <h3>Arsip Berita</h3>
+            <div id="archiveContainer" class="archive-list">Memuat arsip...</div>
+          </div>
+        </aside>
       </div>
-    </div></section>
-    <div class="content-layout"><section id="terbaru"><h2 class="section-title"><span id="latestSectionTitle">Berita Terbaru</span> <small><a href="#terbaru" onclick="filterByCategory('all')">LIHAT SEMUA →</a></small></h2><div class="news-list" id="newsList">
-      <article class="news-card"><div class="news-img" style="background-image:url('https://images.unsplash.com/photo-1529107386315-e1a2ed48a620?auto=format&fit=crop&w=700&q=80')"></div><div class="news-body"><span class="category">Nasional</span><h3>Kolaborasi Warga dan Pemerintah Jadi Kunci Membangun Kota yang Lebih Tangguh</h3><p>Partisipasi publik dan perencanaan berkelanjutan menjadi fondasi lingkungan perkotaan yang nyaman.</p><div class="meta">28 Nov 2026 · 5 menit baca</div></div></article>
-      <article class="news-card"><div class="news-img" style="background-image:url('https://images.unsplash.com/photo-1554224155-6726b3ff858f?auto=format&fit=crop&w=700&q=80')"></div><div class="news-body"><span class="category">Ekonomi</span><h3>UMKM Perluas Pasar dengan Memanfaatkan Ekosistem Digital</h3><p>Pemanfaatan teknologi membantu usaha kecil menjangkau pelanggan lebih luas.</p><div class="meta">28 Nov 2026 · 4 menit baca</div></div></article>
-      <article class="news-card"><div class="news-img" style="background-image:url('https://images.unsplash.com/photo-1516321318423-f06f85e504b3?auto=format&fit=crop&w=700&q=80')"></div><div class="news-body"><span class="category">Teknologi</span><h3>Kenali Pentingnya Menjaga Keamanan Data Pribadi di Internet</h3><p>Kebiasaan sederhana dapat membantu pengguna melindungi akun dan informasi pribadi.</p><div class="meta">28 Nov 2026 · 3 menit baca</div></div></article>
-      <article class="news-card"><div class="news-img" style="background-image:url('https://images.unsplash.com/photo-1508098682722-e99c43a406b2?auto=format&fit=crop&w=700&q=80')"></div><div class="news-body"><span class="category">Olahraga</span><h3>Sportivitas dan Pembinaan Atlet Jadi Sorotan Dunia Olahraga</h3><p>Pembinaan jangka panjang dinilai penting untuk melahirkan atlet berprestasi.</p><div class="meta">28 Nov 2026 · 4 menit baca</div></div></article>
-    </div></section>
-    <aside><div class="sidebar-box" id="populer"><h3>Terpopuler</h3><ol class="popular" id="popularList"><li>Peran masyarakat dalam menjaga lingkungan perkotaan</li><li>Tips aman bertransaksi di ruang digital</li><li>UMKM dan peluang ekonomi kreatif masa depan</li><li>Inovasi teknologi untuk layanan publik</li><li>Menjaga kebugaran di tengah aktivitas padat</li></ol></div><div class="sidebar-box"><h3>Topik Pilihan</h3><div class="taglist"><a onclick="filterByCategory('nasional')">Nasional</a><a onclick="filterByCategory('politik')">Politik</a><a onclick="filterByCategory('hukum')">Hukum</a><a onclick="filterByCategory('ekonomi')">Ekonomi</a><a onclick="filterByCategory('teknologi')">Teknologi</a><a onclick="filterByCategory('olahraga')">Olahraga</a><a onclick="filterByCategory('internasional')">Internasional</a></div></div></aside></div>
-    <section class="article" id="artikel"><h2 class="section-title">Berita Lengkap</h2><div class="article-layout"><article id="fullArticleContainer"><span class="kicker" id="artKicker">Nasional</span><h2 id="artTitle">Kolaborasi Warga dan Pemerintah Jadi Kunci Membangun Kota yang Lebih Tangguh</h2><p class="dek" id="artDek">Pembangunan kota tidak hanya bergantung pada kebijakan pemerintah. Keterlibatan masyarakat, perencanaan yang matang, dan pemanfaatan teknologi juga memiliki peran penting.</p><div class="byline" id="artByline">Ditulis oleh <b>Tim Redaksi Lexpoll News</b> · Sabtu, 28 November 2026, 09.00 WIB · 5 menit baca</div><img class="article-cover" id="artCover" src="https://images.unsplash.com/photo-1519501025264-65ba15a82390?auto=format&fit=crop&w=1200&q=85" alt="Foto Utama Berita"><div class="caption" id="artCaption">Foto ilustrasi berita Lexpoll News</div>
-      <div class="article-text" id="artBody"><p><b>Jakarta —</b> Kota yang tangguh membutuhkan perencanaan yang mampu menjawab kebutuhan masyarakat sekaligus mengantisipasi tantangan di masa depan. Hal tersebut dapat dimulai melalui kolaborasi antara pemerintah, komunitas, dunia usaha, dan warga.</p>
-      <p>Berbagai persoalan perkotaan, mulai dari pengelolaan lingkungan hingga kualitas layanan publik, memerlukan pendekatan yang menyeluruh. Program pembangunan akan lebih tepat sasaran apabila masyarakat dilibatkan sejak tahap perencanaan, pelaksanaan, hingga evaluasi.</p>
-      <h3>Partisipasi publik perlu diperkuat</h3><p>Partisipasi warga dapat diwujudkan melalui forum konsultasi, pelaporan masalah lingkungan, kegiatan komunitas, serta pengawasan terhadap pelaksanaan program. Masukan yang disampaikan secara terbuka membantu pengambil kebijakan memahami kondisi di lapangan.</p>
-      <h3>Teknologi sebagai alat pendukung</h3><p>Pemanfaatan teknologi digital juga dapat mempermudah penyampaian informasi, mempercepat layanan, dan membuka akses pengaduan. Namun, penerapannya perlu disertai perlindungan data pribadi serta akses yang inklusif bagi seluruh kelompok masyarakat.</p>
-      <h3>Kolaborasi berkelanjutan</h3><p>Keberhasilan pembangunan tidak cukup diukur dari selesainya sebuah proyek. Dampak jangka panjang, kemudahan akses, dan manfaat yang dirasakan masyarakat perlu menjadi bagian dari evaluasi.</p>
-      <p>Dengan komunikasi yang terbuka dan kerja sama yang konsisten, pembangunan kota dapat berjalan lebih responsif terhadap kebutuhan warganya.</p></div></article><aside class="article-aside"><h3>Tentang Redaksi</h3><p>Setiap berita Lexpoll News disajikan secara aktual, tajam, dan terpercaya melalui proses verifikasi redaksi.</p></aside></div></section>
+    </div>
+
+    <!-- TAMPILAN DETAIL BERITA (MUNCUL SAAT BERITA DIKLIK) -->
+    <section class="article hidden" id="detailView">
+      <div class="article-header-bar">
+        <button type="button" class="back-btn" onclick="closeArticleDetail()">← Kembali ke Daftar Berita</button>
+        <div class="breadcrumb">Beranda / <b id="detailBreadcrumbCat">Nasional</b></div>
+      </div>
+
+      <div class="article-layout">
+        <article id="fullArticleContainer">
+          <span class="kicker" id="artKicker">Nasional</span>
+          <h1 class="detail-title" id="artTitle">Memuat judul berita...</h1>
+          <p class="dek" id="artDek"></p>
+          <div class="byline" id="artByline"></div>
+          <img class="article-cover" id="artCover" src="" alt="Foto Utama Berita">
+          <div class="caption" id="artCaption"></div>
+          <div class="article-text" id="artBody"></div>
+        </article>
+
+        <aside class="article-aside">
+          <h3>Berita Lainnya</h3>
+          <div id="relatedArticlesList"></div>
+        </aside>
+      </div>
+    </section>
+
+    <!-- TAMPILAN HALAMAN ARSIP BERITA (MUNCUL SAAT ARSIP DIKLIK) -->
+    <section class="article hidden" id="archiveView">
+      <div class="article-header-bar">
+        <button type="button" class="back-btn" onclick="goHome('all')">← Kembali ke Beranda</button>
+        <div class="breadcrumb">Beranda / Arsip / <b id="archiveBreadcrumbPeriod">Semua</b></div>
+      </div>
+
+      <div class="archive-page-head">
+        <h1 class="detail-title" id="archivePageTitle">Arsip Berita</h1>
+        <div class="archive-filter-bar" id="archiveFilterBar"></div>
+      </div>
+
+      <div class="archive-grid" id="archiveGrid"></div>
+    </section>
   </main>
-  <footer><div class="wrap footer-main"><div><img class="footer-logo" alt="Lexpoll News" src="/assets/logo-lexpoll-news-footer.png"><p>Lexpoll News menyajikan informasi aktual, tajam, dan mudah dipahami. Utamakan verifikasi, konteks, dan keberimbangan dalam setiap pemberitaan.</p></div><div><h4>Kanal Berita</h4><div class="footer-links"><a href="#terbaru" onclick="filterByCategory('nasional')">Nasional</a><a href="#terbaru" onclick="filterByCategory('politik')">Politik</a><a href="#terbaru" onclick="filterByCategory('hukum')">Hukum</a><a href="#terbaru" onclick="filterByCategory('ekonomi')">Ekonomi</a><a href="#terbaru" onclick="filterByCategory('teknologi')">Teknologi</a></div></div><div><h4>Tentang Lexpoll News</h4><div class="footer-links"><a href="#home">Tentang Kami</a><a href="#home">Pedoman Media Siber</a><a href="#home">Kontak Redaksi</a><a href="/admin">Panel Admin Redaksi</a></div></div></div><div class="copyright"><div class="wrap">© 2026 Lexpoll News. Portal Berita Aktual, Tajam, dan Terpercaya.</div></div></footer>
+
+  <footer>
+    <div class="wrap footer-main">
+      <div>
+        <img class="footer-logo" alt="Lexpoll News" src="/assets/logo-lexpoll-news-footer.png?v=2">
+        <p>Lexpoll News menyajikan informasi aktual, tajam, dan mudah dipahami. Utamakan verifikasi, konteks, dan keberimbangan dalam setiap pemberitaan.</p>
+      </div>
+      <div>
+        <h4>Kanal Berita</h4>
+        <div class="footer-links">
+          <a onclick="goHome('nasional')">Nasional</a>
+          <a onclick="goHome('politik')">Politik</a>
+          <a onclick="goHome('hukum')">Hukum</a>
+          <a onclick="goHome('ham')">HAM</a>
+          <a onclick="goHome('kebijakan-publik')">Kebijakan Publik</a>
+          <a onclick="goHome('ekonomi')">Ekonomi</a>
+          <a onclick="goHome('teknologi')">Teknologi</a>
+          <a onclick="goHome('olahraga')">Olahraga</a>
+        </div>
+      </div>
+      <div>
+        <h4>Tentang Lexpoll News</h4>
+        <div class="footer-links">
+          <a onclick="goHome('all')">Tentang Kami</a>
+          <a onclick="goHome('all')">Pedoman Media Siber</a>
+          <a onclick="goHome('all')">Kontak Redaksi</a>
+          <a onclick="goHome('all')">Kebijakan Privasi</a>
+        </div>
+      </div>
+    </div>
+    <div class="copyright">
+      <div class="wrap">© 2026 Lexpoll News. Portal Berita Aktual, Tajam, dan Terpercaya.</div>
+    </div>
+  </footer>
+
   <script>
     var allArticles = [];
     var activeCategory = 'all';
@@ -75,7 +315,7 @@
       try {
         return new Date(iso).toLocaleDateString('id-ID', { day: 'numeric', month: 'short', year: 'numeric' });
       } catch (e) {
-        return '28 Nov 2026';
+        return '';
       }
     }
 
@@ -83,58 +323,387 @@
       try {
         return new Date(iso).toLocaleDateString('id-ID', { weekday: 'long', day: 'numeric', month: 'long', year: 'numeric' });
       } catch (e) {
-        return 'Sabtu, 28 November 2026';
+        return '';
       }
     }
 
-    function showFullArticle(article, scroll) {
+    function estimateReadMinutes(text) {
+      var words = String(text || '').trim().split(/\s+/).filter(Boolean).length;
+      return Math.max(2, Math.ceil(words / 160)) + ' menit baca';
+    }
+
+    function openArticleBySlug(slug, pushHistory) {
+      var article = allArticles.find(function (a) { return a.slug === slug; });
       if (!article) return;
-      document.getElementById('artKicker').textContent = article.category || 'Nasional';
+
+      document.getElementById('homeView').classList.add('hidden');
+      document.getElementById('archiveView').classList.add('hidden');
+      document.getElementById('detailView').classList.remove('hidden');
+
+      var cat = article.category || 'Nasional';
+      document.getElementById('detailBreadcrumbCat').textContent = cat;
+      document.getElementById('artKicker').textContent = cat;
       document.getElementById('artTitle').textContent = article.title || '';
       document.getElementById('artDek').textContent = article.excerpt || '';
-      document.getElementById('artByline').innerHTML = 'Ditulis oleh <b>' + escapeHtml(article.author || 'Tim Redaksi Lexpoll News') + '</b> · ' + formatFullDate(article.created_at);
+      document.getElementById('artByline').innerHTML =
+        'Ditulis oleh <b>' + escapeHtml(article.author || 'Tim Redaksi Lexpoll News') + '</b> · ' +
+        formatFullDate(article.created_at) + ' · ' + estimateReadMinutes(article.content);
+
+      var coverEl = document.getElementById('artCover');
       if (article.image_url) {
-        document.getElementById('artCover').src = article.image_url;
+        coverEl.src = article.image_url;
+        coverEl.classList.remove('hidden');
+      } else {
+        coverEl.classList.add('hidden');
       }
-      document.getElementById('artCaption').textContent = article.title || 'Foto berita Lexpoll News';
+      document.getElementById('artCaption').textContent = article.title + ' — Foto: Lexpoll News';
+
       var paragraphs = String(article.content || '').split(/\n+/).filter(function (p) { return p.trim().length > 0; });
       document.getElementById('artBody').innerHTML = paragraphs.map(function (p) {
         return '<p>' + escapeHtml(p) + '</p>';
       }).join('');
-      if (scroll) {
-        document.getElementById('artikel').scrollIntoView({ behavior: 'smooth' });
+
+      document.title = article.title + ' — Lexpoll News';
+
+      // Render Berita Lainnya di sidebar detail
+      var relatedEl = document.getElementById('relatedArticlesList');
+      var others = allArticles.filter(function (a) { return a.slug !== article.slug; }).slice(0, 5);
+      relatedEl.innerHTML = others.map(function (item) {
+        return '<div class="related-item" data-slug="' + escapeHtml(item.slug) + '">' +
+          '<span>' + escapeHtml(item.category || 'Nasional') + '</span>' +
+          '<h4>' + escapeHtml(item.title) + '</h4>' +
+          '<small>' + formatShortDate(item.created_at) + '</small>' +
+        '</div>';
+      }).join('');
+
+      Array.prototype.forEach.call(relatedEl.querySelectorAll('.related-item'), function (el) {
+        el.addEventListener('click', function () {
+          openArticleBySlug(el.getAttribute('data-slug'), true);
+        });
+      });
+
+      if (pushHistory !== false) {
+        var newUrl = '/?berita=' + encodeURIComponent(article.slug);
+        window.history.pushState({ berita: article.slug }, '', newUrl);
+      }
+      window.scrollTo({ top: 0, behavior: 'smooth' });
+    }
+
+    function closeArticleDetail(pushHistory) {
+      document.getElementById('detailView').classList.add('hidden');
+      document.getElementById('archiveView').classList.add('hidden');
+      document.getElementById('homeView').classList.remove('hidden');
+      document.title = 'Lexpoll News — Berita Terkini';
+      if (pushHistory !== false) {
+        window.history.pushState({}, '', '/');
       }
     }
 
-    function renderNewsList(list) {
-      var container = document.getElementById('newsList');
-      if (!list || list.length === 0) {
-        container.innerHTML = '<p style="color:#707782;grid-column:1/-1;">Belum ada berita pada kategori ini.</p>';
+    function openLatestArticle() {
+      if (allArticles.length > 0) {
+        openArticleBySlug(allArticles[0].slug, true);
+      }
+    }
+
+    function scrollToSection(id) {
+      closeArticleDetail(true);
+      var el = document.getElementById(id);
+      if (el) el.scrollIntoView({ behavior: 'smooth' });
+    }
+
+    function goHome(catSlug) {
+      closeArticleDetail(true);
+      filterByCategory(catSlug || 'all');
+      if (catSlug && catSlug !== 'all') {
+        var terbaruEl = document.getElementById('terbaru');
+        if (terbaruEl) terbaruEl.scrollIntoView({ behavior: 'smooth' });
+      } else {
+        window.scrollTo({ top: 0, behavior: 'smooth' });
+      }
+    }
+
+    var ITEMS_PER_PAGE = 4;
+    var currentList = [];
+    var currentPage = 1;
+
+    function renderPagination(totalItems) {
+      var pagEl = document.getElementById('newsPagination');
+      if (!pagEl) return;
+      var totalPages = Math.ceil(totalItems / ITEMS_PER_PAGE);
+      if (totalPages <= 1) {
+        pagEl.innerHTML = '';
+        pagEl.classList.add('hidden');
         return;
       }
-      container.innerHTML = list.map(function (art, idx) {
-        var img = art.image_url || 'https://images.unsplash.com/photo-1529107386315-e1a2ed48a620?auto=format&fit=crop&w=700&q=80';
+      pagEl.classList.remove('hidden');
+      var html = '<button type="button" class="page-btn" data-page="' + (currentPage - 1) + '"' + (currentPage <= 1 ? ' disabled' : '') + ' aria-label="Halaman sebelumnya">‹</button>';
+      for (var p = 1; p <= totalPages; p++) {
+        html += '<button type="button" class="page-btn' + (p === currentPage ? ' active' : '') + '" data-page="' + p + '">' + p + '</button>';
+      }
+      html += '<button type="button" class="page-btn" data-page="' + (currentPage + 1) + '"' + (currentPage >= totalPages ? ' disabled' : '') + ' aria-label="Halaman berikutnya">›</button>';
+      pagEl.innerHTML = html;
+
+      Array.prototype.forEach.call(pagEl.querySelectorAll('.page-btn'), function (btn) {
+        btn.addEventListener('click', function () {
+          if (btn.disabled) return;
+          var targetPage = parseInt(btn.getAttribute('data-page'), 10);
+          renderNewsList(currentList, targetPage, true);
+        });
+      });
+    }
+
+    function renderNewsList(list, page, shouldScroll) {
+      currentList = list || [];
+      var container = document.getElementById('newsList');
+      if (currentList.length === 0) {
+        container.innerHTML = '<div class="loading-state">Belum ada berita pada kategori ini.</div>';
+        renderPagination(0);
+        return;
+      }
+
+      var totalPages = Math.ceil(currentList.length / ITEMS_PER_PAGE);
+      currentPage = Math.max(1, Math.min(page || 1, totalPages));
+      var start = (currentPage - 1) * ITEMS_PER_PAGE;
+      var pageItems = currentList.slice(start, start + ITEMS_PER_PAGE);
+
+      container.innerHTML = pageItems.map(function (art) {
+        var img = art.image_url || '/assets/logo-lexpoll-news.png';
         return '<article class="news-card" data-slug="' + escapeHtml(art.slug) + '">' +
           '<div class="news-img" style="background-image:url(\'' + escapeHtml(img) + '\')"></div>' +
           '<div class="news-body">' +
             '<span class="category">' + escapeHtml(art.category || 'Nasional') + '</span>' +
             '<h3>' + escapeHtml(art.title) + '</h3>' +
             '<p>' + escapeHtml(art.excerpt || '') + '</p>' +
-            '<div class="meta">' + formatShortDate(art.created_at) + ' · ' + escapeHtml(art.author || 'Redaksi') + '</div>' +
+            '<div class="meta">' +
+              '<span>' + formatShortDate(art.created_at) + ' · ' + estimateReadMinutes(art.content) + '</span>' +
+              '<span class="read-more-link">Baca →</span>' +
+            '</div>' +
           '</div>' +
         '</article>';
       }).join('');
 
       Array.prototype.forEach.call(container.querySelectorAll('.news-card'), function (card) {
         card.addEventListener('click', function () {
-          var slug = card.getAttribute('data-slug');
-          var found = allArticles.find(function (a) { return a.slug === slug; });
-          if (found) showFullArticle(found, true);
+          openArticleBySlug(card.getAttribute('data-slug'), true);
         });
+      });
+
+      renderPagination(currentList.length);
+      if (shouldScroll) {
+        var terbaruEl = document.getElementById('terbaru');
+        if (terbaruEl) terbaruEl.scrollIntoView({ behavior: 'smooth' });
+      }
+    }
+
+    var CATEGORY_LABELS = {
+      'nasional': 'Nasional',
+      'politik': 'Politik',
+      'hukum': 'Hukum',
+      'ham': 'HAM',
+      'kebijakan-publik': 'Kebijakan Publik',
+      'ekonomi': 'Ekonomi',
+      'teknologi': 'Teknologi',
+      'olahraga': 'Olahraga',
+      'internasional': 'Internasional',
+      'lifestyle': 'Lifestyle'
+    };
+
+    var MONTH_NAMES = [
+      'Januari', 'Februari', 'Maret', 'April', 'Mei', 'Juni',
+      'Juli', 'Agustus', 'September', 'Oktober', 'November', 'Desember'
+    ];
+    var activeArchiveKey = '';
+
+    function buildArchiveWidget(articles) {
+      var container = document.getElementById('archiveContainer');
+      if (!container) return;
+      if (!articles || articles.length === 0) {
+        container.innerHTML = '<div style="font-size:12px;color:#707782;">Belum ada arsip berita.</div>';
+        return;
+      }
+
+      var yearsMap = {};
+      articles.forEach(function (art) {
+        var d = new Date(art.created_at);
+        if (isNaN(d.getTime())) return;
+        var y = d.getFullYear();
+        var m = d.getMonth();
+        if (!yearsMap[y]) yearsMap[y] = { total: 0, months: {} };
+        yearsMap[y].total += 1;
+        yearsMap[y].months[m] = (yearsMap[y].months[m] || 0) + 1;
+      });
+
+      var years = Object.keys(yearsMap).map(Number).sort(function (a, b) { return b - a; });
+      container.innerHTML = years.map(function (y) {
+        var months = Object.keys(yearsMap[y].months).map(Number).sort(function (a, b) { return b - a; });
+        var monthsHtml = months.map(function (m) {
+          var key = y + '-' + m;
+          return '<button type="button" class="archive-month-btn" data-archive="' + key + '" onclick="openArchivePage(' + y + ',' + m + ', true)">' +
+            '<span>' + MONTH_NAMES[m] + ' ' + y + '</span>' +
+            '<span class="archive-count">' + yearsMap[y].months[m] + '</span>' +
+          '</button>';
+        }).join('');
+
+        return '<div class="archive-year">' +
+          '<button type="button" class="archive-year-btn" data-archive="' + y + '" onclick="openArchivePage(' + y + ', null, true)">' +
+            '<span>Tahun ' + y + '</span>' +
+            '<span class="archive-count">' + yearsMap[y].total + '</span>' +
+          '</button>' +
+          '<div class="archive-months">' + monthsHtml + '</div>' +
+        '</div>';
+      }).join('');
+    }
+
+    function clearArchiveActiveState() {
+      activeArchiveKey = '';
+      var btns = document.querySelectorAll('#archiveContainer [data-archive]');
+      Array.prototype.forEach.call(btns, function (b) { b.classList.remove('active'); });
+    }
+
+    function renderArchiveFilterBar(selectedYear, selectedMonth) {
+      var bar = document.getElementById('archiveFilterBar');
+      if (!bar) return;
+      var yearsMap = {};
+      allArticles.forEach(function (art) {
+        var d = new Date(art.created_at);
+        if (isNaN(d.getTime())) return;
+        var y = d.getFullYear();
+        var m = d.getMonth();
+        if (!yearsMap[y]) yearsMap[y] = { total: 0, months: {} };
+        yearsMap[y].total += 1;
+        yearsMap[y].months[m] = (yearsMap[y].months[m] || 0) + 1;
+      });
+
+      var years = Object.keys(yearsMap).map(Number).sort(function (a, b) { return b - a; });
+      var yearOptions = '<option value="all"' + (selectedYear === null ? ' selected' : '') + '>Semua Tahun</option>' +
+        years.map(function (y) {
+          return '<option value="' + y + '"' + (selectedYear === y ? ' selected' : '') + '>' + y + '</option>';
+        }).join('');
+
+      var monthSet = {};
+      if (selectedYear !== null && yearsMap[selectedYear]) {
+        Object.keys(yearsMap[selectedYear].months).forEach(function (m) { monthSet[m] = true; });
+      } else {
+        years.forEach(function (y) {
+          Object.keys(yearsMap[y].months).forEach(function (m) { monthSet[m] = true; });
+        });
+      }
+      var months = Object.keys(monthSet).map(Number).sort(function (a, b) { return b - a; });
+      var monthOptions = '<option value="all"' + (selectedMonth === null ? ' selected' : '') + '>Semua Bulan</option>' +
+        months.map(function (m) {
+          return '<option value="' + m + '"' + (selectedMonth === m ? ' selected' : '') + '>' + MONTH_NAMES[m] + '</option>';
+        }).join('');
+
+      bar.innerHTML =
+        '<select id="archiveYearSelect" class="archive-select" aria-label="Pilih Tahun">' + yearOptions + '</select>' +
+        '<select id="archiveMonthSelect" class="archive-select" aria-label="Pilih Bulan">' + monthOptions + '</select>' +
+        (selectedYear !== null || selectedMonth !== null
+          ? '<button type="button" class="archive-reset-btn" onclick="openArchivePage(null, null, true)">Semua</button>'
+          : '');
+
+      var yearSel = document.getElementById('archiveYearSelect');
+      var monthSel = document.getElementById('archiveMonthSelect');
+
+      yearSel.addEventListener('change', function () {
+        var yVal = yearSel.value === 'all' ? null : parseInt(yearSel.value, 10);
+        openArchivePage(yVal, null, true);
+      });
+
+      monthSel.addEventListener('change', function () {
+        var mVal = monthSel.value === 'all' ? null : parseInt(monthSel.value, 10);
+        var yVal = yearSel.value === 'all' ? (years[0] || new Date().getFullYear()) : parseInt(yearSel.value, 10);
+        if (mVal === null && yearSel.value === 'all') yVal = null;
+        openArchivePage(yVal, mVal, true);
       });
     }
 
+    function openArchivePage(year, month, pushHistory) {
+      document.getElementById('homeView').classList.add('hidden');
+      document.getElementById('detailView').classList.add('hidden');
+      document.getElementById('archiveView').classList.remove('hidden');
+
+      Array.prototype.forEach.call(document.querySelectorAll('#mainNav a'), function (a) {
+        a.classList.remove('active');
+      });
+
+      var isAll = (year === null || year === undefined);
+      var key = isAll ? 'all' : (month === null || month === undefined ? String(year) : (year + '-' + month));
+      activeArchiveKey = key;
+      Array.prototype.forEach.call(document.querySelectorAll('#archiveContainer [data-archive]'), function (b) {
+        b.classList.toggle('active', b.getAttribute('data-archive') === key);
+      });
+
+      var filtered = allArticles.filter(function (art) {
+        if (isAll) return true;
+        var d = new Date(art.created_at);
+        if (isNaN(d.getTime())) return false;
+        if (month === null || month === undefined) return d.getFullYear() === year;
+        return d.getFullYear() === year && d.getMonth() === month;
+      });
+
+      var periodLabel = isAll
+        ? 'Semua Berita'
+        : (month === null || month === undefined ? ('Tahun ' + year) : (MONTH_NAMES[month] + ' ' + year));
+
+      document.getElementById('archiveBreadcrumbPeriod').textContent = periodLabel;
+      document.getElementById('archivePageTitle').textContent = 'Arsip Berita: ' + periodLabel;
+      document.title = 'Arsip ' + periodLabel + ' — Lexpoll News';
+
+      renderArchiveFilterBar(isAll ? null : year, isAll || month === undefined ? null : month);
+
+      var gridEl = document.getElementById('archiveGrid');
+      if (filtered.length === 0) {
+        gridEl.innerHTML = '<div class="loading-state">Belum ada berita pada periode arsip ini.</div>';
+      } else {
+        gridEl.innerHTML = filtered.map(function (art) {
+          var img = art.image_url || '/assets/logo-lexpoll-news.png';
+          return '<article class="archive-card" data-slug="' + escapeHtml(art.slug) + '">' +
+            '<div class="archive-thumb" style="background-image:url(\'' + escapeHtml(img) + '\')"></div>' +
+            '<div class="archive-info">' +
+              '<span class="kicker">' + escapeHtml(art.category || 'Nasional') + '</span>' +
+              '<h3>' + escapeHtml(art.title) + '</h3>' +
+              '<p>' + formatShortDate(art.created_at) + ' · ' + estimateReadMinutes(art.content) + '</p>' +
+            '</div>' +
+          '</article>';
+        }).join('');
+
+        Array.prototype.forEach.call(gridEl.querySelectorAll('.archive-card'), function (card) {
+          card.addEventListener('click', function () {
+            openArticleBySlug(card.getAttribute('data-slug'), true);
+          });
+        });
+      }
+
+      if (pushHistory !== false) {
+        var urlParam = isAll ? 'all' : (month === null || month === undefined ? String(year) : (year + '-' + (month + 1)));
+        window.history.pushState({ arsip: urlParam }, '', '/?arsip=' + encodeURIComponent(urlParam));
+      }
+      window.scrollTo({ top: 0, behavior: 'smooth' });
+    }
+
+    function openArchiveFromParam(param) {
+      if (!param || param === 'all') {
+        openArchivePage(null, null, false);
+        return;
+      }
+      var parts = String(param).split('-');
+      var y = parseInt(parts[0], 10);
+      if (isNaN(y)) {
+        openArchivePage(null, null, false);
+        return;
+      }
+      if (parts.length >= 2) {
+        var m = parseInt(parts[1], 10) - 1;
+        if (!isNaN(m) && m >= 0 && m <= 11) {
+          openArchivePage(y, m, false);
+          return;
+        }
+      }
+      openArchivePage(y, null, false);
+    }
+
     function filterByCategory(catSlug) {
+      clearArchiveActiveState();
       activeCategory = catSlug || 'all';
       var navLinks = document.querySelectorAll('#mainNav a');
       Array.prototype.forEach.call(navLinks, function (a) {
@@ -145,7 +714,8 @@
         titleEl.textContent = 'Berita Terbaru';
         renderNewsList(allArticles);
       } else {
-        titleEl.textContent = 'Berita ' + activeCategory.charAt(0).toUpperCase() + activeCategory.slice(1);
+        var label = CATEGORY_LABELS[activeCategory] || (activeCategory.charAt(0).toUpperCase() + activeCategory.slice(1));
+        titleEl.textContent = 'Berita ' + label;
         var filtered = allArticles.filter(function (a) {
           return (a.category_slug || '').toLowerCase() === activeCategory.toLowerCase();
         });
@@ -153,109 +723,133 @@
       }
     }
 
-    document.querySelectorAll('#mainNav a').forEach(function (link) {
-      link.addEventListener('click', function () {
-        var cat = this.getAttribute('data-cat') || 'all';
-        filterByCategory(cat);
-      });
-    });
-
     function searchNews() {
       var q = document.getElementById('searchInput').value.trim().toLowerCase();
-      if (allArticles.length > 0) {
-        if (!q) {
-          filterByCategory(activeCategory);
-          return;
-        }
-        var matched = allArticles.filter(function (a) {
-          return (a.title + ' ' + (a.excerpt || '') + ' ' + (a.content || '') + ' ' + (a.category || '')).toLowerCase().includes(q);
-        });
-        document.getElementById('latestSectionTitle').textContent = 'Hasil Pencarian: "' + q + '"';
-        renderNewsList(matched);
-        document.getElementById('terbaru').scrollIntoView({ behavior: 'smooth' });
-        return;
-      }
-      var cards = Array.prototype.slice.call(document.querySelectorAll('#newsList .news-card'));
-      var shown = 0;
-      cards.forEach(function (card) {
-        var match = card.innerText.toLowerCase().includes(q);
-        card.style.display = match ? '' : 'none';
-        if (match) shown++;
-      });
+      closeArticleDetail(true);
       if (!q) {
-        cards.forEach(function (c) { c.style.display = ''; });
+        filterByCategory(activeCategory);
         return;
       }
+      var matched = allArticles.filter(function (a) {
+        return (a.title + ' ' + (a.excerpt || '') + ' ' + (a.content || '') + ' ' + (a.category || '')).toLowerCase().includes(q);
+      });
+      document.getElementById('latestSectionTitle').textContent = 'Hasil Pencarian: "' + q + '"';
+      renderNewsList(matched);
       document.getElementById('terbaru').scrollIntoView({ behavior: 'smooth' });
-      if (!shown) alert('Berita tidak ditemukan. Coba kata kunci lain.');
     }
 
-    (async function initSupabaseArticles() {
+    window.addEventListener('popstate', function () {
+      var params = new URLSearchParams(window.location.search);
+      var slug = params.get('berita');
+      var arsip = params.get('arsip');
+      if (slug && allArticles.length > 0) {
+        openArticleBySlug(slug, false);
+      } else if (arsip && allArticles.length > 0) {
+        openArchiveFromParam(arsip);
+      } else {
+        closeArticleDetail(false);
+      }
+    });
+
+    (async function loadFromDatabase() {
+      document.getElementById('currentDateText').textContent = formatFullDate(new Date().toISOString());
+      var cfg = window.LEXPOLL_SUPABASE || {};
+      if (!cfg.url || !cfg.anonKey || !window.supabase) {
+        document.getElementById('newsList').innerHTML = '<div class="loading-state">Konfigurasi database belum tersedia.</div>';
+        return;
+      }
+
       try {
-        document.getElementById('currentDateText').textContent = formatFullDate(new Date().toISOString());
-        var cfg = window.LEXPOLL_SUPABASE || {};
-        if (!cfg.url || !cfg.anonKey || !window.supabase) return;
         var client = window.supabase.createClient(cfg.url, cfg.anonKey);
-        var res = await client.from(cfg.table || 'lexpoll_articles').select('*').eq('published', true).order('created_at', { ascending: false });
-        if (res.error || !res.data || res.data.length === 0) return;
+        var res = await client
+          .from(cfg.table || 'lexpoll_articles')
+          .select('*')
+          .eq('published', true)
+          .order('created_at', { ascending: false });
 
-        allArticles = res.data;
-        var lead = allArticles[0];
-        document.getElementById('breakingText').textContent = lead.title;
-
-        // Render Hero Lead
-        var heroLead = document.getElementById('heroLead');
-        if (lead.image_url) {
-          heroLead.style.background = "linear-gradient(0deg,#101318e8,#10131800 70%),url('" + lead.image_url + "') center/cover";
+        if (res.error) {
+          document.getElementById('newsList').innerHTML = '<div class="loading-state">Gagal memuat berita dari database: ' + escapeHtml(res.error.message) + '</div>';
+          return;
         }
-        document.getElementById('heroLeadCat').textContent = lead.category || 'Nasional';
-        document.getElementById('heroLeadTitle').textContent = lead.title;
-        document.getElementById('heroLeadMeta').textContent = (lead.author || 'Redaksi Lexpoll News') + ' · ' + formatShortDate(lead.created_at);
-        heroLead.onclick = function (e) {
-          e.preventDefault();
-          showFullArticle(lead, true);
+
+        allArticles = res.data || [];
+        if (allArticles.length === 0) {
+          document.getElementById('newsList').innerHTML = '<div class="loading-state">Belum ada berita di database. Silakan tambahkan berita melalui Panel Admin.</div>';
+          return;
+        }
+
+        var lead = allArticles[0];
+
+        // Breaking News Bar (bisa diklik)
+        var breakingBar = document.getElementById('breakingBar');
+        document.getElementById('breakingText').textContent = lead.title;
+        breakingBar.onclick = function () {
+          openArticleBySlug(lead.slug, true);
         };
 
-        // Render Side Leads
+        // Hero Lead (bisa diklik)
+        var heroLead = document.getElementById('heroLead');
+        var leadImg = lead.image_url || '/assets/logo-lexpoll-news.png';
+        heroLead.style.background = "linear-gradient(0deg,#101318e8,#10131800 70%),url('" + leadImg + "') center/cover";
+        document.getElementById('heroLeadCat').textContent = lead.category || 'Nasional';
+        document.getElementById('heroLeadTitle').textContent = lead.title;
+        document.getElementById('heroLeadMeta').textContent =
+          (lead.author || 'Tim Redaksi Lexpoll News') + ' · ' + formatShortDate(lead.created_at) + ' · ' + estimateReadMinutes(lead.content);
+        heroLead.onclick = function (e) {
+          e.preventDefault();
+          openArticleBySlug(lead.slug, true);
+        };
+
+        // Hero Side Leads (bisa diklik)
+        var sideContainer = document.getElementById('heroSideLeads');
         var sideItems = allArticles.slice(1, 3);
         if (sideItems.length > 0) {
-          var sideContainer = document.getElementById('heroSideLeads');
           sideContainer.innerHTML = sideItems.map(function (item) {
-            var img = item.image_url || 'https://images.unsplash.com/photo-1526304640581-d334cdbbf45e?auto=format&fit=crop&w=600&q=80';
+            var img = item.image_url || '/assets/logo-lexpoll-news.png';
             return '<article class="side-card" data-slug="' + escapeHtml(item.slug) + '">' +
               '<div class="thumb" style="background-image:url(\'' + escapeHtml(img) + '\')"></div>' +
-              '<div><span class="kicker">' + escapeHtml(item.category || 'Nasional') + '</span>' +
-              '<h3>' + escapeHtml(item.title) + '</h3>' +
-              '<p>' + formatShortDate(item.created_at) + ' · ' + escapeHtml(item.author || 'Redaksi') + '</p></div>' +
+              '<div>' +
+                '<span class="kicker">' + escapeHtml(item.category || 'Nasional') + '</span>' +
+                '<h3>' + escapeHtml(item.title) + '</h3>' +
+                '<p>' + formatShortDate(item.created_at) + ' · ' + estimateReadMinutes(item.content) + '</p>' +
+              '</div>' +
             '</article>';
           }).join('');
           Array.prototype.forEach.call(sideContainer.querySelectorAll('.side-card'), function (card) {
             card.addEventListener('click', function () {
-              var slug = card.getAttribute('data-slug');
-              var found = allArticles.find(function (a) { return a.slug === slug; });
-              if (found) showFullArticle(found, true);
+              openArticleBySlug(card.getAttribute('data-slug'), true);
             });
           });
+        } else {
+          sideContainer.innerHTML = '';
         }
 
-        // Render Popular Sidebar
+        // Terpopuler Sidebar (bisa diklik)
         var popContainer = document.getElementById('popularList');
         popContainer.innerHTML = allArticles.slice(0, 5).map(function (item) {
           return '<li data-slug="' + escapeHtml(item.slug) + '">' + escapeHtml(item.title) + '</li>';
         }).join('');
         Array.prototype.forEach.call(popContainer.querySelectorAll('li'), function (li) {
           li.addEventListener('click', function () {
-            var slug = li.getAttribute('data-slug');
-            var found = allArticles.find(function (a) { return a.slug === slug; });
-            if (found) showFullArticle(found, true);
+            openArticleBySlug(li.getAttribute('data-slug'), true);
           });
         });
 
-        // Render News List & Full Article
+        // Render Daftar Berita Terbaru & Arsip Otomatis
+        buildArchiveWidget(allArticles);
         renderNewsList(allArticles);
-        showFullArticle(lead, false);
+
+        // Cek apakah URL sedang membuka detail berita (?berita=slug) atau halaman arsip (?arsip=...)
+        var params = new URLSearchParams(window.location.search);
+        var initialSlug = params.get('berita');
+        var initialArsip = params.get('arsip');
+        if (initialSlug) {
+          openArticleBySlug(initialSlug, false);
+        } else if (initialArsip) {
+          openArchiveFromParam(initialArsip);
+        }
       } catch (err) {
-        console.error('Supabase init error:', err);
+        console.error('Database fetch error:', err);
       }
     })();
   </script>
