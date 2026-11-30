@@ -21,6 +21,7 @@
     body {
       margin: 0;
       font-family: Arial, Helvetica, sans-serif;
+      font-size: 13px;
       background: var(--paper);
       color: var(--ink);
       line-height: 1.5;
@@ -29,7 +30,7 @@
       background: var(--ink);
       color: #fff;
       border-bottom: 3px solid var(--red);
-      padding: 12px 24px;
+      padding: 10px 20px;
       display: flex;
       align-items: center;
       justify-content: space-between;
@@ -38,39 +39,40 @@
     .brand {
       display: flex;
       align-items: center;
-      gap: 14px;
+      gap: 12px;
       text-decoration: none;
       color: #fff;
     }
-    .brand img { height: 42px; width: auto; display: block; }
+    .brand img { height: 36px; width: auto; display: block; }
     .brand span {
-      font-size: 12px;
+      font-size: 10px;
       background: var(--red);
       color: #fff;
-      padding: 3px 8px;
+      padding: 2px 7px;
       border-radius: 3px;
       font-weight: 700;
       text-transform: uppercase;
       letter-spacing: 0.4px;
     }
-    .header-actions { display: flex; gap: 10px; align-items: center; }
+    .header-actions { display: flex; gap: 8px; align-items: center; }
     .btn {
       display: inline-flex;
       align-items: center;
       justify-content: center;
       gap: 6px;
-      padding: 9px 16px;
+      padding: 7px 13px;
       border-radius: 5px;
       border: 1px solid var(--red);
       background: var(--red);
       color: #fff;
       font-weight: 700;
-      font-size: 13px;
+      font-size: 12px;
       cursor: pointer;
       text-decoration: none;
-      transition: 0.15s;
+      transition: background-color 150ms ease-out, border-color 150ms ease-out, transform 100ms ease-out;
     }
     .btn:hover { background: var(--red-dark); border-color: var(--red-dark); }
+    .btn:active:not(:disabled) { transform: scale(0.97); }
     .btn:disabled { opacity: 0.65; cursor: not-allowed; }
     .btn-outline {
       background: transparent;
@@ -84,71 +86,247 @@
       color: #fff;
     }
     .btn-danger:hover { background: #991b1b; border-color: #991b1b; }
-    main { max-width: 1180px; margin: 28px auto; padding: 0 18px; }
+    .btn-edit {
+      background: #172b4d;
+      border-color: #172b4d;
+      color: #fff;
+    }
+    .btn-edit:hover { background: #0f1f3a; border-color: #0f1f3a; }
+    .btn-cancel-edit {
+      background: #fff;
+      border-color: var(--line);
+      color: var(--ink);
+    }
+    .btn-cancel-edit:hover { border-color: var(--red); color: var(--red); background: #fff5f5; }
+    .publish-actions {
+      display: flex;
+      gap: 10px;
+      align-items: center;
+    }
+    .publish-actions .btn-publish { flex: 1; }
+    main { max-width: 1120px; margin: 24px auto; padding: 0 18px; }
     .card {
       background: var(--card);
       border: 1px solid var(--line);
-      border-radius: 7px;
-      padding: 24px;
+      border-radius: 8px;
+      padding: 22px;
       margin-bottom: 22px;
       box-shadow: 0 4px 14px rgba(23, 25, 29, 0.04);
     }
     h1, h2, h3 { color: var(--ink); margin-top: 0; }
     h2 {
-      font-size: 18px;
+      font-size: 15px;
       display: flex;
       align-items: center;
-      gap: 10px;
-      padding-bottom: 12px;
+      gap: 8px;
+      padding-bottom: 10px;
       border-bottom: 1px solid var(--line);
-      margin-bottom: 18px;
+      margin-bottom: 14px;
     }
     h2:before {
       content: "";
-      width: 5px;
-      height: 20px;
+      width: 4px;
+      height: 16px;
       background: var(--red);
       border-radius: 2px;
     }
-    .grid-2 {
-      display: grid;
-      grid-template-columns: 1.1fr 0.9fr;
-      gap: 22px;
-    }
-    @media (max-width: 860px) {
-      .grid-2 { grid-template-columns: 1fr; }
-    }
     label {
       display: block;
-      font-size: 13px;
+      font-size: 12px;
       font-weight: 700;
       color: var(--ink);
-      margin-bottom: 6px;
+      margin-bottom: 5px;
     }
-    input[type="text"], input[type="password"], input[type="date"], select, textarea {
+    input[type="text"], input[type="password"] {
       width: 100%;
-      padding: 10px 12px;
+      padding: 8px 10px;
       border: 1px solid var(--line);
       border-radius: 5px;
-      font-size: 14px;
+      font-size: 13px;
       color: var(--ink);
       background: #fff;
-      margin-bottom: 14px;
+      margin-bottom: 12px;
       font-family: inherit;
     }
-    input:focus, select:focus, textarea:focus {
-      outline: none;
-      border-color: var(--red);
+    input:focus, textarea:focus { outline: none; border-color: var(--red); }
+
+    /* Top Editor Bar: Kategori Pills + Penulis + Tanggal + Tombol Lihat */
+    .editor-top-bar {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      margin-bottom: 14px;
     }
-    textarea { min-height: 180px; resize: vertical; }
-    .hint { font-size: 12px; color: var(--muted); margin-top: -8px; margin-bottom: 14px; }
-    .preview-wrap { margin-bottom: 14px; }
-    .preview-wrap img { max-width: 100%; max-height: 200px; border: 1px solid var(--line); border-radius: 5px; display: block; }
-    .alert {
-      padding: 12px 14px;
+    .cat-pills {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 6px;
+      align-items: center;
+    }
+    .cat-pill {
+      padding: 4px 10px;
+      border: 1px solid var(--line);
+      background: #fff;
+      color: var(--ink);
+      border-radius: 20px;
+      font-size: 11px;
+      font-weight: 700;
+      cursor: pointer;
+      transition: border-color 150ms ease-out, color 150ms ease-out, background-color 150ms ease-out, transform 100ms ease-out;
+    }
+    .cat-pill:hover { border-color: var(--red); color: var(--red); }
+    .cat-pill:active { transform: scale(0.96); }
+    .cat-pill.active {
+      background: var(--red);
+      border-color: var(--red);
+      color: #fff;
+    }
+    .editor-meta-row {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+      padding-bottom: 12px;
+      margin-bottom: 14px;
+      border-bottom: 1px solid var(--line);
+    }
+    .meta-inputs {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      gap: 10px;
+      font-size: 11px;
+      color: var(--muted);
+    }
+    .author-inline {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+    }
+    .author-inline input, .date-inline input {
+      width: 200px;
+      margin: 0;
+      padding: 5px 8px;
+      font-size: 11px;
+      border: 1px solid var(--line);
       border-radius: 5px;
+      font-weight: 600;
+      color: var(--ink);
+      background: #fff;
+      font-family: inherit;
+    }
+    .date-inline {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+    }
+    .date-inline input { width: auto; }
+
+    /* Dropzone Upload Foto (sesuai referensi) */
+    .upload-dropzone {
+      position: relative;
+      border: 1px dashed #cbd5e1;
+      background: #f8fafc;
+      border-radius: 6px;
+      min-height: 220px;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      text-align: center;
+      cursor: pointer;
+      padding: 20px;
+      transition: 0.15s;
+      overflow: hidden;
+      margin-bottom: 18px;
+    }
+    .upload-dropzone:hover, .upload-dropzone.dragover {
+      border-color: #3b82f6;
+      background: #f1f5f9;
+    }
+    .upload-placeholder svg {
+      width: 44px;
+      height: 44px;
+      margin-bottom: 10px;
+      color: #60a5fa;
+    }
+    .upload-placeholder p {
+      margin: 0;
+      font-size: 12px;
+      color: #475569;
+    }
+    .upload-placeholder .link-blue {
+      color: #2563eb;
+      text-decoration: underline;
+      font-weight: 600;
+    }
+    .upload-preview-img {
+      max-width: 100%;
+      max-height: 320px;
+      border-radius: 5px;
+      display: block;
+      object-fit: contain;
+    }
+    .change-photo-btn {
+      position: absolute;
+      top: 10px;
+      right: 10px;
+      background: rgba(23, 25, 29, 0.78);
+      color: #fff;
+      border: 0;
+      padding: 6px 12px;
+      border-radius: 4px;
+      font-size: 12px;
+      font-weight: 700;
+      cursor: pointer;
+    }
+    .change-photo-btn:hover { background: var(--red); }
+
+    /* Editor Tunggal "Tulis disini" */
+    .detected-title-bar {
+      font-size: 11px;
+      color: var(--muted);
+      background: #fafafa;
+      border: 1px solid var(--line);
+      border-radius: 5px;
+      padding: 6px 10px;
+      margin-bottom: 10px;
+      display: flex;
+      align-items: center;
+      gap: 6px;
+    }
+    .detected-title-bar b { color: var(--ink); }
+    .editor-textarea {
+      width: 100%;
+      min-height: 270px;
+      border: 0;
+      outline: 0;
+      padding: 4px 2px 12px;
+      font-family: inherit;
+      font-size: 13.5px;
+      line-height: 1.65;
+      color: var(--ink);
+      resize: vertical;
+      background: transparent;
+      margin-bottom: 12px;
+    }
+    .editor-textarea::placeholder { color: #94a3b8; }
+    .btn-publish {
+      width: 100%;
+      padding: 11px 16px;
       font-size: 13px;
-      margin-bottom: 16px;
+      border-radius: 5px;
+    }
+
+    /* Alert & Article List */
+    .alert {
+      padding: 10px 12px;
+      border-radius: 5px;
+      font-size: 12px;
+      margin-bottom: 14px;
       border: 1px solid var(--line);
       background: #fffbeb;
       color: var(--ink);
@@ -157,37 +335,49 @@
     .alert.success { background: #ecfdf5; border-color: #a7f3d0; color: #065f46; }
     .article-item {
       border-bottom: 1px solid var(--line);
-      padding: 14px 0;
+      padding: 12px 0;
       display: flex;
-      justify-content: space-between;
       align-items: flex-start;
       gap: 12px;
     }
     .article-item:last-child { border-bottom: none; }
+    .article-left {
+      display: flex;
+      flex-direction: column;
+      gap: 6px;
+      width: 108px;
+      flex-shrink: 0;
+    }
     .article-thumb {
-      width: 72px;
-      height: 54px;
+      width: 100%;
+      height: 64px;
       object-fit: cover;
       border-radius: 4px;
       border: 1px solid var(--line);
-      flex-shrink: 0;
+      display: block;
     }
+    .article-actions { display: flex; gap: 5px; width: 100%; }
+    .article-actions .btn { flex: 1; padding: 4px 6px; font-size: 10px; }
     .article-info { flex: 1; min-width: 0; }
-    .article-item h4 { margin: 0 0 5px; color: var(--ink); font-size: 14px; line-height: 1.35; }
-    .article-meta { font-size: 12px; color: var(--muted); }
+    .article-item h4 { margin: 0 0 4px; color: var(--ink); font-size: 13px; line-height: 1.35; }
+    .article-meta { font-size: 11px; color: var(--muted); }
     .badge-cat {
       display: inline-block;
       background: #fff0f1;
       color: var(--red);
       font-weight: 700;
-      font-size: 10px;
-      padding: 2px 6px;
+      font-size: 9px;
+      padding: 2px 5px;
       border-radius: 3px;
       text-transform: uppercase;
       margin-right: 4px;
     }
-    .article-actions { display: flex; gap: 6px; flex-shrink: 0; }
+    .article-actions-unused { display: none; }
     .hidden { display: none !important; }
+    @media (max-width: 600px) {
+      .author-inline input { width: 170px; }
+      .editor-meta-row { align-items: flex-start; }
+    }
   </style>
 </head>
 <body>
@@ -216,45 +406,66 @@
       </form>
     </section>
 
-    <section id="dashboard-section" class="grid-2 hidden">
+    <section id="dashboard-section" class="hidden">
       <div class="card">
-        <h2>Tulis Berita Baru</h2>
         <form id="article-form">
-          <label for="art-date">Tanggal Publikasi</label>
-          <input id="art-date" type="date" required />
-
-          <label for="art-title">Judul Berita</label>
-          <input id="art-title" type="text" required placeholder="Masukkan judul berita..." />
-
-          <label for="art-author">Penulis / Redaksi</label>
-          <input id="art-author" type="text" value="Tim Redaksi Lexpoll News" required />
-
-          <label for="art-category">Kategori Kanal</label>
-          <select id="art-category" required>
-            <option value="Nasional|nasional">Nasional</option>
-            <option value="Politik|politik">Politik</option>
-            <option value="Opini|opini">Opini</option>
-            <option value="Hukum|hukum">Hukum</option>
-            <option value="HAM|ham">HAM</option>
-            <option value="Kebijakan Publik|kebijakan-publik">Kebijakan Publik</option>
-            <option value="Ekonomi|ekonomi">Ekonomi</option>
-            <option value="Teknologi|teknologi">Teknologi</option>
-            <option value="Olahraga|olahraga">Olahraga</option>
-            <option value="Internasional|internasional">Internasional</option>
-            <option value="Lifestyle|lifestyle">Lifestyle</option>
-          </select>
-
-          <label for="art-image-file">Foto Berita (JPG/PNG/WebP, maks 5 MB)</label>
-          <input id="art-image-file" type="file" accept=".jpg,.jpeg,.png,.webp,image/jpeg,image/png,image/webp" required style="margin-bottom: 12px;" />
-          <div class="hint">Unggah foto utama berita (format JPG, PNG, atau WebP, maks 5 MB).</div>
-          <div id="photo-preview" class="preview-wrap hidden">
-            <img id="photo-preview-img" src="" alt="Preview Foto" />
+          <!-- Pilihan semua kategori di bagian atas -->
+          <div class="editor-top-bar">
+            <div class="cat-pills" id="category-pills" role="radiogroup" aria-label="Pilih Kategori">
+              <button type="button" class="cat-pill active" data-val="Nasional|nasional">Nasional</button>
+              <button type="button" class="cat-pill" data-val="Politik|politik">Politik</button>
+              <button type="button" class="cat-pill" data-val="Opini|opini">Opini</button>
+              <button type="button" class="cat-pill" data-val="Hukum|hukum">Hukum</button>
+              <button type="button" class="cat-pill" data-val="HAM|ham">HAM</button>
+              <button type="button" class="cat-pill" data-val="Kebijakan Publik|kebijakan-publik">Kebijakan Publik</button>
+              <button type="button" class="cat-pill" data-val="Ekonomi|ekonomi">Ekonomi</button>
+              <button type="button" class="cat-pill" data-val="Teknologi|teknologi">Teknologi</button>
+              <button type="button" class="cat-pill" data-val="Olahraga|olahraga">Olahraga</button>
+              <button type="button" class="cat-pill" data-val="Internasional|internasional">Internasional</button>
+              <button type="button" class="cat-pill" data-val="Lifestyle|lifestyle">Lifestyle</button>
+            </div>
           </div>
 
-          <label for="art-content">Isi Berita Lengkap</label>
-          <textarea id="art-content" required placeholder="Tulis isi berita lengkap di sini (pisahkan paragraf dengan baris baru)..."></textarea>
+          <!-- Penulis & Tanggal (dapat diedit) -->
+          <div class="editor-meta-row">
+            <div class="meta-inputs">
+              <label class="author-inline" for="art-author" style="margin:0; font-weight:600;">
+                Penulis:
+                <input id="art-author" type="text" value="Tim Redaksi Lexpoll News" required />
+              </label>
+              <label class="date-inline" for="art-date" style="margin:0; font-weight:600;">
+                Tanggal:
+                <input id="art-date" type="date" required />
+              </label>
+            </div>
+          </div>
 
-          <button class="btn" type="submit" id="submit-btn">Publikasikan Berita</button>
+          <!-- Area Upload Foto (seperti referensi) -->
+          <input id="art-image-file" type="file" accept=".jpg,.jpeg,.png,.webp,image/jpeg,image/png,image/webp" class="hidden" />
+          <div class="upload-dropzone" id="upload-dropzone">
+            <div class="upload-placeholder" id="upload-placeholder">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round">
+                <rect x="3" y="3" width="18" height="18" rx="2" ry="2"></rect>
+                <circle cx="8.5" cy="8.5" r="1.5"></circle>
+                <polyline points="21 15 16 10 5 21"></polyline>
+              </svg>
+              <p><span class="link-blue">Klik disini</span> untuk upload foto</p>
+            </div>
+            <img id="photo-preview-img" class="upload-preview-img hidden" src="" alt="Preview Foto" />
+            <button type="button" id="change-photo-btn" class="change-photo-btn hidden">Ganti Foto</button>
+          </div>
+
+          <!-- Indikator Judul Terdeteksi Otomatis + Editor Tunggal -->
+          <div class="detected-title-bar hidden" id="detected-title-bar">
+            <span>Judul terdeteksi otomatis:</span>
+            <b id="detected-title-text"></b>
+          </div>
+          <textarea id="art-raw" class="editor-textarea" required placeholder="Tulis disini"></textarea>
+
+          <div class="publish-actions">
+            <button class="btn btn-publish" type="submit" id="submit-btn">Publikasikan Artikel</button>
+            <button class="btn btn-cancel-edit hidden" type="button" id="cancel-edit-btn">Batal Edit</button>
+          </div>
         </form>
       </div>
 
@@ -279,12 +490,34 @@
       var authSection = document.getElementById('auth-section');
       var dashSection = document.getElementById('dashboard-section');
       var logoutBtn = document.getElementById('logout-btn');
-      var dateInput = document.getElementById('art-date');
       var fileInput = document.getElementById('art-image-file');
-      var previewWrap = document.getElementById('photo-preview');
+      var dropzone = document.getElementById('upload-dropzone');
+      var uploadPlaceholder = document.getElementById('upload-placeholder');
       var previewImg = document.getElementById('photo-preview-img');
+      var changePhotoBtn = document.getElementById('change-photo-btn');
+      var rawTextarea = document.getElementById('art-raw');
+      var detectedBar = document.getElementById('detected-title-bar');
+      var detectedText = document.getElementById('detected-title-text');
+      var selectedCategory = 'Nasional|nasional';
+      var selectedFile = null;
+      var editingArticleId = null;
+      var editingExistingImageUrl = '';
+      var dateInput = document.getElementById('art-date');
+      var submitBtnEl = document.getElementById('submit-btn');
+      var cancelEditBtnEl = document.getElementById('cancel-edit-btn');
 
-      dateInput.value = new Date().toISOString().slice(0, 10);
+      function getLocalDateString(dateObj) {
+        var d = dateObj || new Date();
+        var yyyy = d.getFullYear();
+        var mm = String(d.getMonth() + 1).padStart(2, '0');
+        var dd = String(d.getDate()).padStart(2, '0');
+        return yyyy + '-' + mm + '-' + dd;
+      }
+
+      function updateAutoDateLabel() {
+        dateInput.value = getLocalDateString(new Date());
+      }
+      updateAutoDateLabel();
 
       function showStatus(msg, type) {
         statusBox.textContent = msg;
@@ -300,6 +533,44 @@
 
       var client = window.supabase.createClient(url, key);
 
+      // Pilihan kategori dari atas
+      document.getElementById('category-pills').addEventListener('click', function (e) {
+        var btn = e.target.closest('.cat-pill');
+        if (!btn) return;
+        selectedCategory = btn.getAttribute('data-val');
+        document.querySelectorAll('#category-pills .cat-pill').forEach(function (el) {
+          el.classList.toggle('active', el === btn);
+        });
+      });
+
+      function parseArticleText(raw) {
+        var lines = String(raw || '').replace(/\r\n/g, '\n').split('\n');
+        var nonEmptyIdx = -1;
+        for (var i = 0; i < lines.length; i++) {
+          if (lines[i].trim().length > 0) {
+            nonEmptyIdx = i;
+            break;
+          }
+        }
+        if (nonEmptyIdx === -1) return { title: '', content: '' };
+        var title = lines[nonEmptyIdx].trim().replace(/^#+\s*/, '');
+        var restLines = lines.slice(nonEmptyIdx + 1).join('\n').trim();
+        return {
+          title: title,
+          content: restLines || title
+        };
+      }
+
+      rawTextarea.addEventListener('input', function () {
+        var parsed = parseArticleText(rawTextarea.value);
+        if (parsed.title) {
+          detectedText.textContent = parsed.title;
+          detectedBar.classList.remove('hidden');
+        } else {
+          detectedBar.classList.add('hidden');
+        }
+      });
+
       function slugify(text) {
         return text.toLowerCase()
           .replace(/[^a-z0-9\s-]/g, '')
@@ -309,7 +580,7 @@
       }
 
       function validatePhoto(file) {
-        if (!file) return 'Silakan pilih foto berita.';
+        if (!file) return 'Silakan pilih foto berita terlebih dahulu.';
         var validTypes = ['image/jpeg', 'image/png', 'image/webp'];
         var ext = (file.name.split('.').pop() || '').toLowerCase();
         if (validTypes.indexOf(file.type) === -1 && ['jpg', 'jpeg', 'png', 'webp'].indexOf(ext) === -1) {
@@ -321,26 +592,59 @@
         return null;
       }
 
-      fileInput.addEventListener('change', function () {
-        var file = this.files && this.files[0];
-        if (!file) {
-          previewWrap.classList.add('hidden');
-          return;
-        }
+      function handleSelectedFile(file) {
+        if (!file) return;
         var err = validatePhoto(file);
         if (err) {
           showStatus(err, 'error');
-          this.value = '';
-          previewWrap.classList.add('hidden');
+          fileInput.value = '';
+          selectedFile = null;
           return;
         }
+        selectedFile = file;
         statusBox.classList.add('hidden');
         var reader = new FileReader();
         reader.onload = function (ev) {
           previewImg.src = ev.target.result;
-          previewWrap.classList.remove('hidden');
+          previewImg.classList.remove('hidden');
+          changePhotoBtn.classList.remove('hidden');
+          uploadPlaceholder.classList.add('hidden');
         };
         reader.readAsDataURL(file);
+      }
+
+      function resetPhotoZone() {
+        selectedFile = null;
+        fileInput.value = '';
+        previewImg.src = '';
+        previewImg.classList.add('hidden');
+        changePhotoBtn.classList.add('hidden');
+        uploadPlaceholder.classList.remove('hidden');
+      }
+
+      dropzone.addEventListener('click', function () {
+        fileInput.click();
+      });
+      changePhotoBtn.addEventListener('click', function (e) {
+        e.stopPropagation();
+        fileInput.click();
+      });
+      fileInput.addEventListener('change', function () {
+        if (this.files && this.files[0]) handleSelectedFile(this.files[0]);
+      });
+      dropzone.addEventListener('dragover', function (e) {
+        e.preventDefault();
+        dropzone.classList.add('dragover');
+      });
+      dropzone.addEventListener('dragleave', function () {
+        dropzone.classList.remove('dragover');
+      });
+      dropzone.addEventListener('drop', function (e) {
+        e.preventDefault();
+        dropzone.classList.remove('dragover');
+        if (e.dataTransfer && e.dataTransfer.files && e.dataTransfer.files[0]) {
+          handleSelectedFile(e.dataTransfer.files[0]);
+        }
       });
 
       async function checkSession() {
@@ -403,14 +707,20 @@
           item.className = 'article-item';
           var tgl = new Date(row.created_at).toLocaleDateString('id-ID', { day: 'numeric', month: 'short', year: 'numeric' });
           item.innerHTML =
-            (row.image_url ? '<img class="article-thumb" src="' + row.image_url + '" alt="" />' : '') +
+            '<div class="article-left">' +
+              (row.image_url ? '<img class="article-thumb" src="' + row.image_url + '" alt="" />' : '') +
+              '<div class="article-actions">' +
+                '<button class="btn btn-edit" type="button" data-edit="' + row.id + '">Edit</button>' +
+                '<button class="btn btn-danger" type="button" data-del="' + row.id + '">Hapus</button>' +
+              '</div>' +
+            '</div>' +
             '<div class="article-info">' +
               '<h4>' + row.title.replace(/</g, '&lt;') + '</h4>' +
               '<div class="article-meta"><span class="badge-cat">' + (row.category || 'Nasional').replace(/</g, '&lt;') + '</span> ' + (row.author || 'Redaksi').replace(/</g, '&lt;') + ' &bull; ' + tgl + '</div>' +
-            '</div>' +
-            '<div class="article-actions">' +
-              '<button class="btn btn-danger" type="button" data-del="' + row.id + '" style="padding:6px 12px;font-size:12px;">Hapus</button>' +
             '</div>';
+          item.querySelector('[data-edit]').addEventListener('click', function () {
+            startEditArticle(row);
+          });
           item.querySelector('[data-del]').addEventListener('click', async function () {
             var btn = this;
             if (btn.getAttribute('data-confirm') !== '1') {
@@ -446,54 +756,159 @@
         });
       }
 
+      function selectCategoryPill(catVal) {
+        selectedCategory = catVal;
+        var found = false;
+        document.querySelectorAll('#category-pills .cat-pill').forEach(function (el) {
+          var match = el.getAttribute('data-val') === catVal;
+          el.classList.toggle('active', match);
+          if (match) found = true;
+        });
+        if (!found) {
+          var firstPill = document.querySelector('#category-pills .cat-pill');
+          if (firstPill) {
+            firstPill.classList.add('active');
+            selectedCategory = firstPill.getAttribute('data-val');
+          }
+        }
+      }
+
+      function startEditArticle(row) {
+        editingArticleId = row.id;
+        editingExistingImageUrl = row.image_url || '';
+        selectCategoryPill((row.category || 'Nasional') + '|' + (row.category_slug || 'nasional'));
+        document.getElementById('art-author').value = row.author || 'Tim Redaksi Lexpoll News';
+        dateInput.value = row.created_at ? getLocalDateString(new Date(row.created_at)) : getLocalDateString(new Date());
+
+        var title = (row.title || '').trim();
+        var content = (row.content || '').trim();
+        if (content && content !== title) {
+          rawTextarea.value = title + '\n\n' + content;
+        } else {
+          rawTextarea.value = title;
+        }
+        detectedText.textContent = title;
+        detectedBar.classList.toggle('hidden', !title);
+
+        selectedFile = null;
+        fileInput.value = '';
+        if (editingExistingImageUrl) {
+          previewImg.src = editingExistingImageUrl;
+          previewImg.classList.remove('hidden');
+          changePhotoBtn.classList.remove('hidden');
+          uploadPlaceholder.classList.add('hidden');
+        } else {
+          resetPhotoZone();
+        }
+
+        submitBtnEl.textContent = 'Simpan Perubahan';
+        cancelEditBtnEl.classList.remove('hidden');
+        showStatus('Mode Edit: Anda sedang mengedit berita "' + title + '".', '');
+        document.getElementById('article-form').scrollIntoView({ behavior: 'smooth', block: 'start' });
+      }
+
+      function cancelEditMode() {
+        editingArticleId = null;
+        editingExistingImageUrl = '';
+        rawTextarea.value = '';
+        detectedBar.classList.add('hidden');
+        resetPhotoZone();
+        updateAutoDateLabel();
+        submitBtnEl.textContent = 'Publikasikan Artikel';
+        cancelEditBtnEl.classList.add('hidden');
+      }
+
+      cancelEditBtnEl.addEventListener('click', function () {
+        cancelEditMode();
+        statusBox.classList.add('hidden');
+      });
+
       document.getElementById('article-form').addEventListener('submit', async function (e) {
         e.preventDefault();
-        var submitBtn = document.getElementById('submit-btn');
-        var dateVal = dateInput.value;
-        var title = document.getElementById('art-title').value.trim();
-        var author = document.getElementById('art-author').value.trim();
-        var catParts = document.getElementById('art-category').value.split('|');
-        var content = document.getElementById('art-content').value.trim();
-        var file = fileInput.files && fileInput.files[0];
+        var submitBtn = submitBtnEl;
+        var isEditing = Boolean(editingArticleId);
+        var author = document.getElementById('art-author').value.trim() || 'Tim Redaksi Lexpoll News';
+        var catParts = selectedCategory.split('|');
+        var parsed = parseArticleText(rawTextarea.value);
+        var file = selectedFile;
 
-        var photoErr = validatePhoto(file);
-        if (photoErr) return showStatus(photoErr, 'error');
+        if (!parsed.title) {
+          return showStatus('Silakan tulis berita terlebih dahulu (baris pertama otomatis menjadi judul).', 'error');
+        }
+        if (!isEditing || file) {
+          var photoErr = validatePhoto(file);
+          if (photoErr) return showStatus(photoErr, 'error');
+        }
 
         submitBtn.disabled = true;
-        submitBtn.textContent = 'Mengunggah...';
+        submitBtn.textContent = file ? 'Mengunggah...' : 'Menyimpan...';
 
         try {
-          var ext = (file.name.split('.').pop() || 'jpg').toLowerCase();
-          var fallbackMime = ext === 'png' ? 'image/png' : (ext === 'webp' ? 'image/webp' : 'image/jpeg');
-          var filePath = 'lexpoll-' + Date.now() + '-' + Math.random().toString(36).slice(2, 8) + '.' + ext;
-          var up = await client.storage.from(BUCKET_NAME).upload(filePath, file, {
-            contentType: file.type || fallbackMime,
-            upsert: false
-          });
-          if (up.error) {
-            showStatus('Upload foto gagal: ' + up.error.message, 'error');
+          var imageUrl = editingExistingImageUrl;
+          if (file) {
+            var ext = (file.name.split('.').pop() || 'jpg').toLowerCase();
+            var fallbackMime = ext === 'png' ? 'image/png' : (ext === 'webp' ? 'image/webp' : 'image/jpeg');
+            var filePath = 'lexpoll-' + Date.now() + '-' + Math.random().toString(36).slice(2, 8) + '.' + ext;
+            var up = await client.storage.from(BUCKET_NAME).upload(filePath, file, {
+              contentType: file.type || fallbackMime,
+              upsert: false
+            });
+            if (up.error) {
+              showStatus('Upload foto gagal: ' + up.error.message, 'error');
+              return;
+            }
+            var pub = client.storage.from(BUCKET_NAME).getPublicUrl(filePath);
+            imageUrl = pub.data.publicUrl;
+          }
+
+          var cleanExcerpt = parsed.content.replace(/\s+/g, ' ').trim();
+          var dateVal = dateInput.value || getLocalDateString(new Date());
+          var now = new Date();
+          var todayStr = getLocalDateString(now);
+          var hh = String(now.getHours()).padStart(2, '0');
+          var mi = String(now.getMinutes()).padStart(2, '0');
+          var ss = String(now.getSeconds()).padStart(2, '0');
+          var chosenCreatedAt = (dateVal === todayStr)
+            ? now.toISOString()
+            : new Date(dateVal + 'T' + hh + ':' + mi + ':' + ss + '+07:00').toISOString();
+
+          if (isEditing) {
+            var updatePayload = {
+              title: parsed.title,
+              category: catParts[0],
+              category_slug: catParts[1],
+              author: author,
+              image_url: imageUrl,
+              excerpt: cleanExcerpt.slice(0, 150) + (cleanExcerpt.length > 150 ? '...' : ''),
+              content: parsed.content,
+              created_at: chosenCreatedAt
+            };
+            var upRes = await client.from(TABLE_NAME).update(updatePayload).eq('id', editingArticleId).select();
+            if (upRes.error) {
+              showStatus('Gagal memperbarui berita: ' + upRes.error.message, 'error');
+              return;
+            }
+            if (!upRes.data || upRes.data.length === 0) {
+              showStatus('Gagal memperbarui: Berita tidak ditemukan atau tidak memiliki izin.', 'error');
+              return;
+            }
+            showStatus('Berita berhasil diperbarui!', 'success');
+            cancelEditMode();
+            loadArticles();
             return;
           }
 
-          var pub = client.storage.from(BUCKET_NAME).getPublicUrl(filePath);
-          var cleanExcerpt = content.replace(/\s+/g, ' ').trim();
-          var now = new Date();
-          var todayStr = now.toISOString().slice(0, 10);
-          var createdIso = (dateVal === todayStr)
-            ? now.toISOString()
-            : new Date(dateVal + 'T' + now.toTimeString().slice(0, 8) + '+07:00').toISOString();
-
           var payload = {
-            title: title,
-            slug: slugify(title),
+            title: parsed.title,
+            slug: slugify(parsed.title),
             category: catParts[0],
             category_slug: catParts[1],
             author: author,
-            image_url: pub.data.publicUrl,
+            image_url: imageUrl,
             excerpt: cleanExcerpt.slice(0, 150) + (cleanExcerpt.length > 150 ? '...' : ''),
-            content: content,
+            content: parsed.content,
             published: true,
-            created_at: createdIso
+            created_at: chosenCreatedAt
           };
 
           var res = await client.from(TABLE_NAME).insert(payload);
@@ -502,15 +917,15 @@
             return;
           }
 
-          showStatus('Berita berhasil dipublikasikan!', 'success');
-          document.getElementById('article-form').reset();
-          dateInput.value = new Date().toISOString().slice(0, 10);
-          document.getElementById('art-author').value = 'Tim Redaksi Lexpoll News';
-          previewWrap.classList.add('hidden');
+          showStatus('Artikel berhasil dipublikasikan!', 'success');
+          rawTextarea.value = '';
+          detectedBar.classList.add('hidden');
+          resetPhotoZone();
+          updateAutoDateLabel();
           loadArticles();
         } finally {
           submitBtn.disabled = false;
-          submitBtn.textContent = 'Publikasikan Berita';
+          submitBtn.textContent = editingArticleId ? 'Simpan Perubahan' : 'Publikasikan Artikel';
         }
       });
 
