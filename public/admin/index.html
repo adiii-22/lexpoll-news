@@ -209,7 +209,7 @@
       <h2>Login Admin Lexpoll News</h2>
       <form id="login-form">
         <label for="login-username">Username</label>
-        <input id="login-username" type="text" required autocomplete="username" placeholder="admin" />
+        <input id="login-username" type="text" required autocomplete="username" placeholder="media" />
         <label for="login-password">Password</label>
         <input id="login-password" type="password" required autocomplete="current-password" placeholder="••••••••" />
         <button class="btn" type="submit" id="login-btn" style="width: 100%;">Masuk</button>
@@ -364,8 +364,8 @@
         var loginBtn = document.getElementById('login-btn');
         var username = document.getElementById('login-username').value.trim().toLowerCase();
         var password = document.getElementById('login-password').value;
-        if (username !== 'admin') {
-          return showStatus('Username tidak valid. Gunakan username: admin', 'error');
+        if (username !== 'media') {
+          return showStatus('Username tidak valid. Gunakan username: media', 'error');
         }
         loginBtn.disabled = true;
         loginBtn.textContent = 'Memproses...';
